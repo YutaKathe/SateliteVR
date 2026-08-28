@@ -6,35 +6,32 @@ public class LogicaBrillo : MonoBehaviour
     public Slider slider;
     public float sliderValue;
     public Image panelBrillo;
-    public float valorBlack;
-    public float valorWhite;
-    // Start is called before the first frame update
+
     void Start()
     {
-        slider.value = PlayerPrefs.GetFloat("Brillo", 0.5f);
+        // Carga el valor guardado o usa 0.5f por defecto
+        sliderValue = PlayerPrefs.GetFloat("brillo", 0.5f);
 
-        panelBrillo.color = new Color(panelBrillo.color.r, panelBrillo.color.g, panelBrillo.color.b, sliderValue / 3);
+        if (slider != null)
+        {
+            slider.value = sliderValue;
+        }
+
+        AplicarColor(sliderValue);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        valorBlack = 1 - sliderValue - 0.5f;
-        valorWhite = sliderValue - 0.5f;
-        if (sliderValue < 0.5f)
-        {
-            panelBrillo.color = new Color(0, 0, 0, valorBlack);
-        }
-        if (sliderValue > 0.5f)
-        {
-            panelBrillo.color = new Color(255, 255, 255, valorWhite);
-        }
-    }
     public void ChangeSlider(float valor)
     {
         sliderValue = valor;
-        PlayerPrefs.SetFloat("Brillo", sliderValue);
-        panelBrillo.color = new Color(panelBrillo.color.r, panelBrillo.color.g, panelBrillo.color.b, sliderValue / 3);
+        PlayerPrefs.SetFloat("brillo", sliderValue);
+        AplicarColor(sliderValue);
     }
 
+    private void AplicarColor(float valor)
+    {
+        if (panelBrillo != null)
+        {
+            panelBrillo.color = new Color(panelBrillo.color.r, panelBrillo.color.g, panelBrillo.color.b, valor);
+        }
+    }
 }
