@@ -1,39 +1,38 @@
 using UnityEngine;
+using UnityEngine.EventSystems; // Necesario para detectar clics en objetos 3D
+using UnityEngine.InputSystem;  // New Input System
 
-public class DialogueNPC : MonoBehaviour
+public class DialogueNPC : MonoBehaviour, IPointerClickHandler
 {
     public DialogueLine[] dialogueLines;
 
-    private bool playerInRange = false;
+    [HideInInspector]
     public bool dialogueStarted = false;
 
     private void Update()
     {
-        if (playerInRange && dialogueStarted == false && ( Input.GetButtonDown("Jump") || Input.GetButtonDown("Fire1")))
-        {
-            DialogueManager.instance.StartDialogue(dialogueLines);
-            dialogueStarted = true;
-        }
-
-        if( dialogueStarted && DialogueManager.instance.dialogueFinished == true)
+        // Reinicia el estado cuando el DialogueManager termina la conversación
+        if (dialogueStarted && DialogueManager.instance != null && DialogueManager.instance.dialogueFinished)
         {
             dialogueStarted = false;
         }
     }
 
-    private void OnTriggerEnter(Collider collision)
+    // Este método se activa automáticamente al hacer Clic Izquierdo (o presionar con el Puntero VR) sobre la Esfera
+    public void OnPointerClick(PointerEventData eventData)
     {
-        if(collision.gameObject.tag == "Player")
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            playerInRange = true;
+            TriggerDialogue();
         }
     }
 
-    private void OnTriggerExit(Collider collision)
+    public void TriggerDialogue()
     {
-        if(collision.gameObject.tag == "Player")
+        if (!dialogueStarted && DialogueManager.instance != null)
         {
-            playerInRange = false;
+            DialogueManager.instance.StartDialogue(dialogueLines);
+            dialogueStarted = true;
         }
     }
 }

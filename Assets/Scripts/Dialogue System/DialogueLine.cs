@@ -1,9 +1,12 @@
 using UnityEngine;
 
-public class DialogueLine : MonoBehaviour
+[System.Serializable] // <--- AGREGA ESTO AQUÍ
+public class DialogueLine
 {
     public string speakerName;
-    [TextArea(1, 3)]
+
+    [TextArea(3, 5)] // <--- ESTO HACE QUE APAREZCA EL CUADRO DE TEXTO GRANDE
     public string dialogueText;
+
     public Sprite speakerPortrait;
 }
