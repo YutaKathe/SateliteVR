@@ -25,14 +25,13 @@ public class DialogueManager : MonoBehaviour
 
     #region PRIVATE VARIABLES
     private int currentIndex = 0;
-
     private Coroutine typingCoroutine;
     private bool justStarted = false;
     #endregion
 
     private void Awake()
     {
-        if(instance == null)
+        if (instance == null)
         {
             instance = this;
         }
@@ -42,11 +41,9 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     private void Update()
     {
-       
-        if(Input.GetButtonDown("Jump") || Input.GetButtonDown("Fire1") )
+        if (Input.GetButtonDown("Jump") || Input.GetButtonDown("Fire1"))
         {
             if (justStarted)
             {
@@ -54,9 +51,9 @@ public class DialogueManager : MonoBehaviour
                 return;
             }
 
-            if(isTyping)
+            if (isTyping)
             {
-                StopCoroutine(typingCoroutine);
+                if (typingCoroutine != null) StopCoroutine(typingCoroutine);
                 ShowFullLine(dialogueLines[currentIndex]);
                 isTyping = false;
             }
@@ -64,7 +61,7 @@ public class DialogueManager : MonoBehaviour
             {
                 currentIndex++;
 
-                if(currentIndex < dialogueLines.Length)
+                if (currentIndex < dialogueLines.Length)
                 {
                     typingCoroutine = StartCoroutine(TypeLine(dialogueLines[currentIndex]));
                 }
@@ -74,18 +71,32 @@ public class DialogueManager : MonoBehaviour
                     nameBox.text = "";
                     speakerImage.sprite = null;
                     dialogueGameObject.SetActive(false);
+                    dialogueFinished = true;
                 }
             }
         }
     }
 
-
     public void StartDialogue(DialogueLine[] newLines)
     {
+        if (newLines == null || newLines.Length == 0)
+        {
+            Debug.LogWarning("El arreglo de diálogos está vacío.");
+            return;
+        }
+
+        currentIndex = 0; // Se reinicia el índice para evitar el IndexOutOfRangeException
+
         dialogueGameObject.SetActive(true);
         dialogueFinished = false;
         dialogueLines = newLines;
         justStarted = true;
+
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+        }
+
         typingCoroutine = StartCoroutine(TypeLine(dialogueLines[currentIndex]));
     }
 
@@ -106,11 +117,10 @@ public class DialogueManager : MonoBehaviour
         isTyping = false;
     }
 
-    private void ShowFullLine (DialogueLine line)
+    private void ShowFullLine(DialogueLine line)
     {
         textBox.text = line.dialogueText;
         nameBox.text = line.speakerName;
         speakerImage.sprite = line.speakerPortrait;
     }
-
 }
