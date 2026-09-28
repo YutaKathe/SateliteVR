@@ -11,7 +11,6 @@ public class IntroVideoController : MonoBehaviour
     public float fadeDuration = 3.0f;
 
     [Header("Locomoción del Jugador")]
-    [Tooltip("Arrastra aquí los componentes de movimiento del jugador (ej. ContinuousMoveProvider, TeleportationProvider, CharacterController, etc.)")]
     public Behaviour[] locomotionComponents;
 
     private Material fadeMaterial;

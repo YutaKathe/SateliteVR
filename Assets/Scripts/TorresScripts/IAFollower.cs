@@ -22,22 +22,18 @@ public class IAFollower : MonoBehaviour
     {
         if (vrCamera == null) return;
 
-        // 1. Calculate the ideal spot right in front of the camera's current viewing direction
         Vector3 targetPosition = vrCamera.position
             + (vrCamera.forward * forwardDistance)
             + (vrCamera.up * heightOffset)
             + (vrCamera.right * sideOffset);
 
-        // 2. Add a gentle, ambient sine-wave bobbing effect so it feels alive
         float bobbing = Mathf.Sin(Time.time * bobFrequency) * bobAmplitude;
         targetPosition.y += bobbing;
 
-        // 3. Smoothly slide the pet into that position (Lerp prevents instant snapping)
         transform.position = Vector3.Lerp(transform.position, targetPosition, followSpeed * Time.deltaTime);
 
-        // 4. Make the pet rotate to face the player, but keep it upright (ignore tilt)
         Vector3 lookDirection = vrCamera.position - transform.position;
-        lookDirection.y = 0; // Prevents the pet from tilting weirdly when you look up/down
+        lookDirection.y = 0; 
 
         if (lookDirection != Vector3.zero)
         {

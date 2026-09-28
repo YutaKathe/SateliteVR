@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using System.Threading.Tasks;
-using System.Threading; // Necesario para el token de cancelación
+using System.Threading; 
 
 public class SecuenciaMovimientoVR : MonoBehaviour
 {
@@ -21,7 +21,6 @@ public class SecuenciaMovimientoVR : MonoBehaviour
     private bool estaMoviendose = false;
     private bool esperandoInteraccion = false;
 
-    // El "freno de mano" para evitar que el código corra si el objeto muere
     private CancellationTokenSource cts;
 
     void Awake()
@@ -30,7 +29,6 @@ public class SecuenciaMovimientoVR : MonoBehaviour
         miReproductor.playOnAwake = false;
         miReproductor.spatialBlend = 0f;
 
-        // Inicializamos el token de cancelación
         cts = new CancellationTokenSource();
     }
 
@@ -44,12 +42,11 @@ public class SecuenciaMovimientoVR : MonoBehaviour
         await AvanzarSiguientePaso(cts.Token);
     }
 
-    // Se ejecuta automáticamente si el objeto es destruido o si detienes el juego
     void OnDestroy()
     {
         if (cts != null)
         {
-            cts.Cancel(); // Cancela todas las operaciones asíncronas activas
+            cts.Cancel(); 
             cts.Dispose();
         }
     }
@@ -84,19 +81,17 @@ public class SecuenciaMovimientoVR : MonoBehaviour
             return;
         }
 
-        // 1. Sonido
         if (pasoActual.sonidoTexto != null)
         {
             miReproductor.clip = pasoActual.sonidoTexto;
             miReproductor.Play();
         }
 
-        // 2. Movimiento protegido con el Token de cancelación
         try
         {
             while (Vector3.Distance(transform.position, pasoActual.destino.position) > 0.05f)
             {
-                // Si el juego se detuvo o el objeto murió, esto detiene el bucle inmediatamente
+          
                 token.ThrowIfCancellationRequested();
 
                 transform.position = Vector3.MoveTowards(
@@ -108,7 +103,7 @@ public class SecuenciaMovimientoVR : MonoBehaviour
                 await Task.Yield();
             }
 
-            // Forzar posición exacta al llegar de forma segura
+      
             if (!token.IsCancellationRequested)
             {
                 transform.position = pasoActual.destino.position;
@@ -116,11 +111,11 @@ public class SecuenciaMovimientoVR : MonoBehaviour
         }
         catch (System.OperationCanceledException)
         {
-            // El movimiento se canceló de forma segura porque el objeto fue destruido o saliste de Play
+ 
             return;
         }
 
-        // 3. Destino alcanzado
+
         estaMoviendose = false;
         esperandoInteraccion = true;
     }
