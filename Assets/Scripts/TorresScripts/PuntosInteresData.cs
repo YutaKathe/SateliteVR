@@ -5,6 +5,7 @@ using UnityEngine;
 public class PuntosInteresData : ScriptableObject
 {
     public GameObject point;
+    public Texture2D imageUbic;
     public string nombre;
     public string Ubicacion;
   

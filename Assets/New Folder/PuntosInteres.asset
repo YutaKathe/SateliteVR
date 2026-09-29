@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed35f00cd62f524a951bc0a9283a5b4, type: 3}
   m_Name: PuntosInteres
   m_EditorClassIdentifier: 
-  point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  point: {fileID: 7471030161899147090, guid: 7b8c80daba1248a40a3227a0cc82402e, type: 3}
+  imageUbic: {fileID: 2800000, guid: e04207e9a9537c644a273afd80619824, type: 3}
+  nombre: Desierto de Atacama & Valle de la Luna
+  Ubicacion: Antofagasta / Atacama
+  dato: "Vista del control de la radiaci\xF3n solar, minerales y observaciones astron\xF3micas.
+    Contraste de tonos rojizos y dorados, Muestras de rocosas \xFAnicas y cielos
+    que est\xE1n despejados "
