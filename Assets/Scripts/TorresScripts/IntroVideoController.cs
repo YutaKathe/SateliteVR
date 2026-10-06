@@ -78,7 +78,7 @@ public class IntroVideoController : MonoBehaviour
             Destroy(blackEnvironment);
         }
 
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 
     private void SetMovementEnabled(bool state)
