@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 2899b0d852dcf9a4881d49f05ebc2e38, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1172,7 +1172,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 94
   m_CollisionDetection: 0
@@ -1201,7 +1201,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 97104956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
@@ -1212,7 +1212,7 @@ MonoBehaviour:
   m_SelectMode: 0
   m_FocusMode: 1
   m_CustomReticle: {fileID: 0}
-  m_AllowGazeInteraction: 1
+  m_AllowGazeInteraction: 0
   m_AllowGazeSelect: 0
   m_OverrideGazeTimeToSelect: 0
   m_GazeTimeToSelect: 0.5
@@ -1264,6 +1264,56 @@ MonoBehaviour:
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
+  m_AttachTransform: {fileID: 0}
+  m_SecondaryAttachTransform: {fileID: 0}
+  m_UseDynamicAttach: 1
+  m_MatchAttachPosition: 1
+  m_MatchAttachRotation: 1
+  m_SnapToColliderVolume: 1
+  m_ReinitializeDynamicAttachEverySingleGrab: 1
+  m_AttachEaseInTime: 0.15
+  m_MovementType: 2
+  m_VelocityDamping: 1
+  m_VelocityScale: 1
+  m_AngularVelocityDamping: 1
+  m_AngularVelocityScale: 1
+  m_TrackPosition: 0
+  m_SmoothPosition: 0
+  m_SmoothPositionAmount: 8
+  m_TightenPosition: 0.1
+  m_TrackRotation: 1
+  m_SmoothRotation: 0
+  m_SmoothRotationAmount: 8
+  m_TightenRotation: 0.1
+  m_TrackScale: 0
+  m_SmoothScale: 0
+  m_SmoothScaleAmount: 8
+  m_TightenScale: 0.1
+  m_ThrowOnDetach: 0
+  m_ThrowSmoothingDuration: 0.25
+  m_ThrowSmoothingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_ThrowVelocityScale: 1.5
+  m_ThrowAngularVelocityScale: 1
+  m_ForceGravityOnDetach: 0
+  m_RetainTransformParent: 1
+  m_StartingSingleGrabTransformers: []
+  m_StartingMultipleGrabTransformers: []
+  m_AddDefaultGrabTransformers: 1
+  m_FarAttachMode: 0
 --- !u!1 &104616661
 GameObject:
   m_ObjectHideFlags: 0
@@ -2942,7 +2992,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0.19875258, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3266,6 +3316,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 395239312}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &409449167 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 1427637039}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410688079
 GameObject:
   m_ObjectHideFlags: 0
@@ -5851,7 +5906,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.978, y: 1.572, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 148131547}
@@ -5934,7 +5989,7 @@ MonoBehaviour:
   sideOffset: 0.4
   forwardDistance: 1.5
   heightOffset: -0.3
-  minViewAngle: 32
+  minViewAngle: 15
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -6192,14 +6247,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940757592}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.237, y: 0, z: 2.131}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 675912260}
   - {fileID: 1311696643}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 409449167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &946607424
 GameObject:
@@ -7086,11 +7141,49 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _textMeshPro: {fileID: 346286835}
   stringArray:
-  - Ola amigos del yutu
-  - Soy Peruanosss
-  - aloxd
+  - "Nano\r\n\xBFPor d\xF3nde empezamos?..."
+  - "Nana\r\n\xA1Desde el principio por supuesto!"
+  - "Nano\r\nMmmh\u2026 Pero eso abarca muchas cosas Nana."
+  - "Nana\r\nBien, bien, una peque\xF1a introducci\xF3n. Como sabr\xE1s, est\xE1s
+    en el Centro Espacial Nacional, o CEN. El CEN fue inaugurado oficialmente el
+    22 de diciembre de 2025. Desde mucho antes, Chile ha desarrollado sat\xE9lites,
+    y normalmente quienes trabajaban en ello eran la Fuerza A\xE9rea de Chile, o
+    FACH. \r\n"
+  - 'Nano
+
+    Y todo esto forma parte del SNSat, el Sistema Nacional Satelital.
+    Es el proyecto que traza la hoja de ruta para que Chile tenga sus propias capacidades
+    satelitales.'
+  - "Nana\r\nExacto, y el CEN es como la casa principal de ese sistema. Formaci\xF3n
+    de gente especializada, desarrollo de tecnolog\xEDa, generaci\xF3n de conocimiento\u2026
+    \xA1Todo lo que Chile necesita para tener su propio espacio en el espacio!"
+  - "Nano\r\nSomos parte del Sistema Espacial Nacional impulsado por la FACH, y nos
+    dedicamos exclusivamente al \xE1mbito espacial, \xBFno es genial? Ha sido un
+    gran paso en nuestro desarrollo, adem\xE1s Chile siempre ha destacado a nivel
+    mundial en cuanto a astronom\xEDa. "
+  - "Nana\r\n\xA1Gracias a todo esto ahora Chile puede brillar a\xFAn m\xE1s!"
+  - "Nano\r\nAs\xED es, y aqu\xED en el CEN esperamos hacer m\xE1s avances para el
+    desarrollo del \xE1mbito espacial en Chile."
+  - "Nana\r\nNosotros ahora te guiaremos en una de las \xE1reas, entre ellas la fabricaci\xF3n
+    de sat\xE9lites."
+  - "Nano\r\nLo que haremos te mostraremos un poco de los sat\xE9lites obviamente
+    simplificados, por que si entraramos en detalles\u2026 Estar\xEDamos horas y
+    no queremos bombardearte con informaci\xF3n."
+  - "Nana\r\nAqu\xED se est\xE1n fabricando los sat\xE9lites, \xA1y ya llevamos dos!
+    Se llaman SNSAT-1 y SNSAT-2. \xA1\xBFNo es genial?! "
+  - "Nana\r\nSon sat\xE9lites de observaci\xF3n de la Tierra, de unos 23 kilos cada
+    uno. Tienen sensores especiales que capturan im\xE1genes para distintas aplicaciones,
+    como monitorear sequ\xEDas o incendios. "
+  - "Nano\r\nPero una vez fabricados\u2026 \xBFQu\xE9 pasa despu\xE9s?, \xBFcu\xE1nto
+    tiempo de vida tienen nuestros sat\xE9lites? \xBFpara qu\xE9 sirven?, te estar\xE1s
+    preguntando."
+  - "Nana\r\nBueno nosotros responderemos esa pregunta mi estimado visitante. \xA1\xA1Hora
+    del lanzamiento!!"
+  - "Nano\r\nPrimero se fabrica el sat\xE9lite en Chile, y luego se manda al extranjero
+    para ser lanzado. "
+  - "Nana\r\n\xA1Lo lanzamos a un cohete que hace fuah!"
   timeBtwnChars: 0.1
-  timeBtwnPages: 1.8
+  timeBtwnPages: 1
   timeBtwnWords: 1
   maxCharsPerPage: 42
   audioSource: {fileID: 0}
@@ -8394,7 +8487,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 940757593}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
@@ -11254,6 +11350,5 @@ SceneRoots:
   - {fileID: 1025633679}
   - {fileID: 927264038}
   - {fileID: 1427637039}
-  - {fileID: 940757593}
   - {fileID: 1819921025}
   - {fileID: 524395192}
