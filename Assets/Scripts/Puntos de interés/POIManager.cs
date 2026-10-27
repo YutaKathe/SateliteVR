@@ -35,11 +35,13 @@ public class POIManager : MonoBehaviour
     // Muestra los datos del pin presionado
     public void MostrarInformacion(POIPin pin)
     {
+        // Encender el Canvas/Panel si estaba invisible u oculto
         if (panelInformacionUI != null)
         {
             panelInformacionUI.SetActive(true);
         }
 
+        // Asignar los datos del pin seleccionado a los textos del Canvas
         if (textoNombre != null) textoNombre.text = pin.nombrePOI;
         if (textoUbicacion != null) textoUbicacion.text = "Ubicación: " + pin.ubicacion;
         if (textoClima != null) textoClima.text = "Clima: " + pin.clima;
