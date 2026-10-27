@@ -493,8 +493,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -22.701, y: 2.9}
+  m_SizeDelta: {x: 699.7, y: 165.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &66796331
 MonoBehaviour:
@@ -543,8 +543,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -841,8 +841,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -22.725, y: 2.9}
+  m_SizeDelta: {x: 699.75, y: 165.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &95876102
 MonoBehaviour:
@@ -891,8 +891,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1252,15 +1252,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 204274003}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.02}
+  m_LocalPosition: {x: 0, y: 0, z: 4.097}
   m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 896184960}
   - {fileID: 1841101500}
   - {fileID: 66796330}
   - {fileID: 95876101}
   - {fileID: 1577936824}
-  - {fileID: 896184960}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1292,13 +1292,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8894cdbee1f4bcc4b980440a22ce2580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  panelInformacionUI: {fileID: 0}
-  textoNombre: {fileID: 0}
-  textoUbicacion: {fileID: 0}
-  textoClima: {fileID: 0}
-  textoFuncion: {fileID: 0}
+  panelInformacionUI: {fileID: 204274003}
+  textoNombre: {fileID: 12358379}
+  textoUbicacion: {fileID: 66796331}
+  textoClima: {fileID: 95876102}
+  textoFuncion: {fileID: 1577936825}
   textoAtractivoVR: {fileID: 0}
-  visorImagenHD: {fileID: 0}
+  visorImagenHD: {fileID: 896184961}
 --- !u!1 &236281916
 GameObject:
   m_ObjectHideFlags: 0
@@ -2293,15 +2293,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.096
+      value: -3.23
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -7.17
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.506
+      value: 33.24
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3091,8 +3091,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -0.00045013, y: -7.9}
+  m_SizeDelta: {x: 800, y: 449.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &896184961
 MonoBehaviour:
@@ -3107,7 +3107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5332,8 +5332,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -22.725, y: 2.8999}
+  m_SizeDelta: {x: 699.75, y: 165.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1577936825
 MonoBehaviour:
@@ -5382,8 +5382,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5682,6 +5682,7 @@ GameObject:
   - component: {fileID: 1724764591}
   - component: {fileID: 1724764590}
   - component: {fileID: 1724764593}
+  - component: {fileID: 1724764594}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -5698,8 +5699,8 @@ Transform:
   m_GameObject: {fileID: 1724764588}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6998075, y: -0, z: -0, w: 0.7143315}
-  m_LocalPosition: {x: -12.59, y: -13.83, z: 44.62}
-  m_LocalScale: {x: 0.3576937, y: 1.1009464, z: 0.36871737}
+  m_LocalPosition: {x: -12.59, y: -13.83, z: 43.53}
+  m_LocalScale: {x: 1.37569, y: 2.8318546, z: 1.0744792}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 366756751}
@@ -5793,11 +5794,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nombrePOI: Desierto de Atacama
-  ubicacion: 
-  clima: 
+  ubicacion: Antofagasta / Atacama
+  clima: "Medio Dia con sol despejado con una temperatura de 20 \xB0C"
   funcionSatelite: 
   atractivoVR: 
   imagenAltaResolucion: {fileID: 0}
+--- !u!114 &1724764594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724764588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f1ae249a3637d640b697cbdeaf06a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1788616085
 GameObject:
   m_ObjectHideFlags: 0
@@ -6160,8 +6173,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -22.7, y: 2.9}
+  m_SizeDelta: {x: 699.7, y: 165.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1841101501
 MonoBehaviour:
@@ -6210,8 +6223,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

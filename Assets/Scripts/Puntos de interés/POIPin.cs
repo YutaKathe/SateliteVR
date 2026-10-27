@@ -4,24 +4,40 @@ using UnityEngine.EventSystems;
 public class POIPin : MonoBehaviour, IPointerClickHandler
 {
     [Header("Información del Punto de Interés")]
-    public string nombrePOI;              // Ej: Desierto de Atacama
+    public string nombrePOI;              // Ej: Desierto de Atacama & Valle de la Luna
     public string ubicacion;              // Ej: Antofagasta / Atacama
-    public string clima;                  // Ej: Soleado, 25°C
+    public string clima;                  // Ej: Día despejado con sol, 20°C a 30°C
 
     [TextArea(3, 5)]
-    public string funcionSatelite;        // Ej: Control de radiación y minerales
+    public string funcionSatelite;        // Ej: Vista del control de la radiación solar...
 
     [TextArea(3, 5)]
-    public string atractivoVR;            // Ej: Tonos rojizos y dorados
+    public string atractivoVR;            // Ej: Contraste de tonos rojizos y dorados...
 
-    public Sprite imagenAltaResolucion;    // Foto del paisaje
+    public Sprite imagenAltaResolucion;    // Foto del paisaje HD
 
-    // Se ejecuta al hacer clic / presionar con el rayo VR sobre el pin
+    // 1. Método directo de física (Clic izquierdo con mouse o Raycast 3D)
+    private void OnMouseDown()
+    {
+        ActivarInformacion();
+    }
+
+    // 2. Método de eventos UI (Para punteros y rayos VR con EventSystem)
     public void OnPointerClick(PointerEventData eventData)
+    {
+        ActivarInformacion();
+    }
+
+    private void ActivarInformacion()
     {
         if (POIManager.instance != null)
         {
             POIManager.instance.MostrarInformacion(this);
+            Debug.Log("Cargando información del Pin: " + nombrePOI);
+        }
+        else
+        {
+            Debug.LogError("No se encontró el POIManager en la escena. Asegúrate de asignarlo al Canvas o a un GameObject activo.");
         }
     }
 }
