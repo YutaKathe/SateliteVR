@@ -10,6 +10,11 @@ public class IntroVideoController : MonoBehaviour
     public Renderer shroudRenderer;
     public float fadeDuration = 3.0f;
 
+    [Header("Referencias Player y TP")]
+    [SerializeField] private Transform player;
+    [SerializeField] private Transform targetPoint;
+
+
     [Header("Locomoción del Jugador")]
     public Behaviour[] locomotionComponents;
 
@@ -36,7 +41,7 @@ public class IntroVideoController : MonoBehaviour
         {
             Destroy(videoPlayer.gameObject);
         }
-
+        TeleportPlayer();
         StartCoroutine(FadeOutAndCleanup());
     }
 
@@ -67,6 +72,12 @@ public class IntroVideoController : MonoBehaviour
         }
 
         FinalizeTransition();
+       
+    }
+
+    public void TeleportPlayer()
+    {
+        player.position = targetPoint.position;
     }
 
     private void FinalizeTransition()
