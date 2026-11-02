@@ -485,7 +485,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 66796329}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -96}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -493,8 +493,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -22.701, y: 2.9}
-  m_SizeDelta: {x: 699.7, y: 165.6}
+  m_AnchoredPosition: {x: -723.9, y: 2819.5}
+  m_SizeDelta: {x: 12470.6, y: 1907.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &66796331
 MonoBehaviour:
@@ -543,8 +543,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 500
+  m_fontSizeBase: 500
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -833,7 +833,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 95876100}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -29.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -841,8 +841,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -22.725, y: 2.9}
-  m_SizeDelta: {x: 699.75, y: 165.6}
+  m_AnchoredPosition: {x: -814, y: 873.6}
+  m_SizeDelta: {x: 12471.7, y: 1907.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &95876102
 MonoBehaviour:
@@ -891,8 +891,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 500
+  m_fontSizeBase: 500
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1251,9 +1251,9 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 204274003}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 4.097}
-  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_LocalRotation: {x: -0.6998075, y: 0, z: -0, w: 0.7143315}
+  m_LocalPosition: {x: 0, y: 0, z: -3.28}
+  m_LocalScale: {x: 0.000726908, y: 0.00093004154, z: 0.00035321788}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 896184960}
@@ -1261,12 +1261,12 @@ RectTransform:
   - {fileID: 66796330}
   - {fileID: 95876101}
   - {fileID: 1577936824}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1724764589}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 31.92, y: 1.9}
-  m_SizeDelta: {x: 800, y: 600}
+  m_AnchoredPosition: {x: 6.66, y: -0.99}
+  m_SizeDelta: {x: 14287.657, y: 7926.6523}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &204274008
 MonoBehaviour:
@@ -1725,7 +1725,6 @@ Transform:
   m_Children:
   - {fileID: 1565485070}
   - {fileID: 1991730429}
-  - {fileID: 1724764589}
   - {fileID: 37732731}
   - {fileID: 687906870}
   m_Father: {fileID: 0}
@@ -2577,6 +2576,7 @@ GameObject:
   - component: {fileID: 687906873}
   - component: {fileID: 687906872}
   - component: {fileID: 687906871}
+  - component: {fileID: 687906875}
   m_Layer: 0
   m_Name: Cylinder (2)
   m_TagString: Untagged
@@ -2611,10 +2611,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nombrePOI: 
-  ubicacion: 
-  clima: 
-  funcionSatelite: 
+  nombrePOI: "Volc\xE1n Osorno y Lago Llanquihue  "
+  ubicacion: "Regi\xF3n de Los Lagos"
+  clima: "Un d\xEDa lluvioso y fr\xEDo como un d\xEDa promedio, mientras que las
+    temperaturas se mueven bajo      0 \xB0C."
+  funcionSatelite: "Seguimiento de  actividades volc\xE1nicas, nieve y prevenci\xF3n
+    de riesgos."
   atractivoVR: 
   imagenAltaResolucion: {fileID: 0}
 --- !u!136 &687906872
@@ -2693,6 +2695,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 687906869}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &687906875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687906869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f1ae249a3637d640b697cbdeaf06a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &721349005
 GameObject:
   m_ObjectHideFlags: 0
@@ -3083,7 +3097,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896184959}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3091,8 +3105,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00045013, y: -7.9}
-  m_SizeDelta: {x: 800, y: 449.5}
+  m_AnchoredPosition: {x: -19.2, y: -15.4}
+  m_SizeDelta: {x: 14301, y: 7868.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &896184961
 MonoBehaviour:
@@ -3107,7 +3121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.3301887, g: 0.11681204, b: 0.11681204, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5324,7 +5338,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1577936823}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 42.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5332,8 +5346,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -22.725, y: 2.8999}
-  m_SizeDelta: {x: 699.75, y: 165.6}
+  m_AnchoredPosition: {x: -905.9, y: -1277.8}
+  m_SizeDelta: {x: 12471.7, y: 1907.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1577936825
 MonoBehaviour:
@@ -5382,8 +5396,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 500
+  m_fontSizeBase: 500
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5699,11 +5713,12 @@ Transform:
   m_GameObject: {fileID: 1724764588}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6998075, y: -0, z: -0, w: 0.7143315}
-  m_LocalPosition: {x: -12.59, y: -13.83, z: 43.53}
-  m_LocalScale: {x: 1.37569, y: 2.8318546, z: 1.0744792}
+  m_LocalPosition: {x: -12.634641, y: -13.379354, z: 51.72424}
+  m_LocalScale: {x: 1.37569, y: 2.831855, z: 1.0744793}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 366756751}
+  m_Children:
+  - {fileID: 204274007}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 88.823, y: 0, z: 0}
 --- !u!136 &1724764590
 CapsuleCollider:
@@ -5796,7 +5811,8 @@ MonoBehaviour:
   nombrePOI: Desierto de Atacama
   ubicacion: Antofagasta / Atacama
   clima: "Medio Dia con sol despejado con una temperatura de 20 \xB0C"
-  funcionSatelite: 
+  funcionSatelite: "Vista del control de la radiaci\xF3n solar, minerales y observaciones
+    astron\xF3micas."
   atractivoVR: 
   imagenAltaResolucion: {fileID: 0}
 --- !u!114 &1724764594
@@ -6156,7 +6172,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1841101500
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6165,7 +6181,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1841101499}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -97}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6173,8 +6189,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -22.7, y: 2.9}
-  m_SizeDelta: {x: 699.7, y: 165.6}
+  m_AnchoredPosition: {x: -683.1, y: 2901}
+  m_SizeDelta: {x: 12470.6, y: 1907.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1841101501
 MonoBehaviour:
@@ -6223,8 +6239,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 500
+  m_fontSizeBase: 500
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7576,4 +7592,4 @@ SceneRoots:
   - {fileID: 2019406376}
   - {fileID: 1426526178}
   - {fileID: 366756751}
-  - {fileID: 204274007}
+  - {fileID: 1724764589}

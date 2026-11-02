@@ -34,25 +34,38 @@ public class POIManager : MonoBehaviour
 
     // Muestra los datos del pin presionado
     public void MostrarInformacion(POIPin pin)
+{
+    // 1. Encender el panel
+    if (panelInformacionUI != null)
     {
-        // Encender el Canvas/Panel si estaba invisible u oculto
-        if (panelInformacionUI != null)
-        {
-            panelInformacionUI.SetActive(true);
-        }
+        panelInformacionUI.SetActive(true);
 
-        // Asignar los datos del pin seleccionado a los textos del Canvas
-        if (textoNombre != null) textoNombre.text = pin.nombrePOI;
-        if (textoUbicacion != null) textoUbicacion.text = "Ubicación: " + pin.ubicacion;
-        if (textoClima != null) textoClima.text = "Clima: " + pin.clima;
-        if (textoFuncion != null) textoFuncion.text = pin.funcionSatelite;
-        if (textoAtractivoVR != null) textoAtractivoVR.text = pin.atractivoVR;
+        // 2. Calcular la posición al lado del pin
+        // Tomamos la posición del pin y lo desplazamos un poco a la derecha/arriba
+        Vector3 desfase = new Vector3(0.3f, 0.2f, -0.1f); 
+        panelInformacionUI.transform.position = pin.transform.position + desfase;
 
-        if (visorImagenHD != null && pin.imagenAltaResolucion != null)
+        // 3. (Opcional) Hacer que el Canvas apunte hacia la cámara para leerlo bien
+        if (Camera.main != null)
         {
-            visorImagenHD.sprite = pin.imagenAltaResolucion;
+            panelInformacionUI.transform.rotation = Quaternion.LookRotation(
+                panelInformacionUI.transform.position - Camera.main.transform.position
+            );
         }
     }
+
+    // 4. Inyección de datos al Canvas
+    if (textoNombre != null) textoNombre.text = pin.nombrePOI;
+    if (textoUbicacion != null) textoUbicacion.text = "Ubicación: " + pin.ubicacion;
+    if (textoClima != null) textoClima.text = "Clima: " + pin.clima;
+    if (textoFuncion != null) textoFuncion.text = pin.funcionSatelite;
+    if (textoAtractivoVR != null) textoAtractivoVR.text = pin.atractivoVR;
+
+    if (visorImagenHD != null && pin.imagenAltaResolucion != null)
+    {
+        visorImagenHD.sprite = pin.imagenAltaResolucion;
+    }
+}
 
     // Método para conectar a un botón de 'Cerrar' en la UI
     public void CerrarPanel()
