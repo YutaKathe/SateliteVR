@@ -3,26 +3,24 @@ using UnityEngine.EventSystems;
 
 public class POIPin : MonoBehaviour, IPointerClickHandler
 {
-    [Header("Información del Punto de Interés")]
-    public string nombrePOI;              // Ej: Desierto de Atacama & Valle de la Luna
-    public string ubicacion;              // Ej: Antofagasta / Atacama
-    public string clima;                  // Ej: Día despejado con sol, 20°C a 30°C
+    [Header("Posición del Canvas Flotante")]
+    public Vector3 uiOffset = new Vector3(0.3f, 0.2f, 0f);
 
-    [TextArea(3, 5)]
-    public string funcionSatelite;        // Ej: Vista del control de la radiación solar...
+    [Header("Información Resumida (Panel junto al Pin)")]
+    public string nombrePOI;
+    public string ubicacion;
+    public string clima;
 
-    [TextArea(3, 5)]
-    public string atractivoVR;            // Ej: Contraste de tonos rojizos y dorados...
+    [Header("Información Detallada (Panel Principal Grande)")]
+    [TextArea(3, 6)] public string funcionSatelite;
+    [TextArea(3, 6)] public string atractivoVR;
+    public Sprite imagenAltaResolucion;
 
-    public Sprite imagenAltaResolucion;    // Foto del paisaje HD
-
-    // 1. Método directo de física (Clic izquierdo con mouse o Raycast 3D)
     private void OnMouseDown()
     {
         ActivarInformacion();
     }
 
-    // 2. Método de eventos UI (Para punteros y rayos VR con EventSystem)
     public void OnPointerClick(PointerEventData eventData)
     {
         ActivarInformacion();
@@ -33,11 +31,10 @@ public class POIPin : MonoBehaviour, IPointerClickHandler
         if (POIManager.instance != null)
         {
             POIManager.instance.MostrarInformacion(this);
-            Debug.Log("Cargando información del Pin: " + nombrePOI);
         }
         else
         {
-            Debug.LogError("No se encontró el POIManager en la escena. Asegúrate de asignarlo al Canvas o a un GameObject activo.");
+            Debug.LogError("No se encontró el POIManager en la escena.");
         }
     }
 }
