@@ -1,18 +1,16 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class VrButton : MonoBehaviour
 {
-    public float deadTime = 1.0f;
+    public float deadTime = 0.2f; // Reducido para evitar retrasos al soltar
     public bool deadTimeActive = false;
-
     public UnityEvent onPressed, onReleased;
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Button" && !deadTimeActive)
+        if (other.CompareTag("Button") && !deadTimeActive)
         {
             onPressed?.Invoke();
             Debug.Log("se toco");
@@ -21,7 +19,7 @@ public class VrButton : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.tag == "Button" && !deadTimeActive)
+        if (other.CompareTag("Button"))
         {
             onReleased?.Invoke();
             Debug.Log("se solto");
