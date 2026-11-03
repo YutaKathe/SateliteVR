@@ -1,78 +1,83 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine.UI;
 
 public class POIManager : MonoBehaviour
 {
     public static POIManager instance;
 
-    [Header("Panel de Interfaz VR")]
-    public GameObject panelInformacionUI;
+    [Header("--- Canvas 1: Panel Resumido (Junto al Pin) ---")]
+    public GameObject panelResumidoUI;
+    public TextMeshProUGUI textoResumidoNombre;
+    public TextMeshProUGUI textoResumidoUbicacion;
+    public TextMeshProUGUI textoResumidoClima;
 
-    [Header("Elementos del Panel")]
-    public TextMeshProUGUI textoNombre;
-    public TextMeshProUGUI textoUbicacion;
-    public TextMeshProUGUI textoClima;
-    public TextMeshProUGUI textoFuncion;
+    [Header("--- Canvas 2: Panel General Detallado (Cuadro Grande) ---")]
+    public GameObject panelDetalladoUI;
+    public TextMeshProUGUI textoTituloDetalle;
+    public TextMeshProUGUI textoFuncionSatelite;
     public TextMeshProUGUI textoAtractivoVR;
     public Image visorImagenHD;
 
     private void Awake()
     {
-        if (instance == null) instance = this;
-        else Destroy(gameObject);
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void Start()
     {
-        // El panel inicia oculto hasta presionar un pin
-        if (panelInformacionUI != null)
-        {
-            panelInformacionUI.SetActive(false);
-        }
+        // Ocultar ambos paneles al iniciar la escena
+        CerrarPaneles();
     }
 
-    // Muestra los datos del pin presionado
     public void MostrarInformacion(POIPin pin)
-{
-    // 1. Encender el panel
-    if (panelInformacionUI != null)
     {
-        panelInformacionUI.SetActive(true);
-
-        // 2. Calcular la posición al lado del pin
-        // Tomamos la posición del pin y lo desplazamos un poco a la derecha/arriba
-        Vector3 desfase = new Vector3(0.3f, 0.2f, -0.1f); 
-        panelInformacionUI.transform.position = pin.transform.position + desfase;
-
-        // 3. (Opcional) Hacer que el Canvas apunte hacia la cámara para leerlo bien
-        if (Camera.main != null)
+        
+        // 1. GESTIÓN DEL CANVAS RESUMIDO (Junto al Pin)
+        
+        if (panelResumidoUI != null)
         {
-            panelInformacionUI.transform.rotation = Quaternion.LookRotation(
-                panelInformacionUI.transform.position - Camera.main.transform.position
-            );
+            // Posiciona el canvas resumido en las coordenadas del pin + offset
+            panelResumidoUI.transform.position = pin.transform.position + pin.uiOffset;
+            panelResumidoUI.transform.rotation = pin.transform.rotation;
+
+            // Inyecta datos resumidos
+            if (textoResumidoNombre != null) textoResumidoNombre.text = pin.nombrePOI;
+            if (textoResumidoUbicacion != null) textoResumidoUbicacion.text = pin.ubicacion;
+            if (textoResumidoClima != null) textoResumidoClima.text = pin.clima;
+
+            panelResumidoUI.SetActive(true);
+        }
+
+        
+        // 2. GESTIÓN DEL CANVAS GENERAL (Pantalla Grande)
+        
+        if (panelDetalladoUI != null)
+        {
+            // Inyecta datos extensos e imágenes
+            if (textoTituloDetalle != null) textoTituloDetalle.text = pin.nombrePOI;
+            if (textoFuncionSatelite != null) textoFuncionSatelite.text = pin.funcionSatelite;
+            if (textoAtractivoVR != null) textoAtractivoVR.text = pin.atractivoVR;
+
+            if (visorImagenHD != null && pin.imagenAltaResolucion != null)
+            {
+                visorImagenHD.sprite = pin.imagenAltaResolucion;
+            }
+
+            panelDetalladoUI.SetActive(true);
         }
     }
 
-    // 4. Inyección de datos al Canvas
-    if (textoNombre != null) textoNombre.text = pin.nombrePOI;
-    if (textoUbicacion != null) textoUbicacion.text = "Ubicación: " + pin.ubicacion;
-    if (textoClima != null) textoClima.text = "Clima: " + pin.clima;
-    if (textoFuncion != null) textoFuncion.text = pin.funcionSatelite;
-    if (textoAtractivoVR != null) textoAtractivoVR.text = pin.atractivoVR;
-
-    if (visorImagenHD != null && pin.imagenAltaResolucion != null)
+    public void CerrarPaneles()
     {
-        visorImagenHD.sprite = pin.imagenAltaResolucion;
-    }
-}
-
-    // Método para conectar a un botón de 'Cerrar' en la UI
-    public void CerrarPanel()
-    {
-        if (panelInformacionUI != null)
-        {
-            panelInformacionUI.SetActive(false);
-        }
+        if (panelResumidoUI != null) panelResumidoUI.SetActive(false);
+        if (panelDetalladoUI != null) panelDetalladoUI.SetActive(false);
     }
 }
