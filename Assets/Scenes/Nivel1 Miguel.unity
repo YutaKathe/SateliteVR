@@ -382,8 +382,7 @@ MonoBehaviour:
   ubicacion: 
   clima: 
   funcionSatelite: 
-  atractivoVR: 
-  imagenAltaResolucion: {fileID: 0}
+  meAtractivoVR: 
 --- !u!136 &37732733
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1174,7 +1173,6 @@ GameObject:
   - component: {fileID: 204274005}
   - component: {fileID: 204274004}
   - component: {fileID: 204274008}
-  - component: {fileID: 204274009}
   m_Layer: 5
   m_Name: Canvas_PanelInfo_WorldSpace
   m_TagString: Untagged
@@ -1281,27 +1279,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a07993bd62c4ab4782466899906d734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &204274009
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 204274003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8894cdbee1f4bcc4b980440a22ce2580, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panelResumidoUI: {fileID: 204274003}
-  textoResumidoNombre: {fileID: 1841101501}
-  textoResumidoUbicacion: {fileID: 66796331}
-  textoResumidoClima: {fileID: 95876102}
-  panelDetalladoUI: {fileID: 980676000}
-  textoTituloDetalle: {fileID: 220546616}
-  textoFuncionSatelite: {fileID: 1338472798}
-  textoAtractivoVR: {fileID: 1322782977}
-  visorImagenHD: {fileID: 896184961}
 --- !u!1 &220546614
 GameObject:
   m_ObjectHideFlags: 0
@@ -2761,9 +2738,7 @@ MonoBehaviour:
     temperaturas se mueven bajo      0 \xB0C."
   funcionSatelite: "Seguimiento de  actividades volc\xE1nicas, nieve y prevenci\xF3n
     de riesgos."
-  atractivoVR: "Un cono volc\xE1nico perfecto cubierto de nieve con adorno de un
-    lago azul profundo."
-  imagenAltaResolucion: {fileID: 0}
+  meAtractivoVR: 
 --- !u!136 &687906872
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -4720,6 +4695,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6947594580879746094, guid: 691d1662d1c39344291fc22c060e5dc5, type: 3}
   m_PrefabInstance: {fileID: 1249171565}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1261721023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1261721024}
+  - component: {fileID: 1261721025}
+  m_Layer: 0
+  m_Name: POIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1261721024
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261721023}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.666107, y: 13.248523, z: 30.565514}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1261721025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261721023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8894cdbee1f4bcc4b980440a22ce2580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  velocidadLetra: 0.03
+  tiempoEntreCampos: 0.5
+  panelResumidoUI: {fileID: 204274003}
+  textoResumidoNombre: {fileID: 1841101501}
+  textoResumidoUbicacion: {fileID: 66796331}
+  textoResumidoClima: {fileID: 95876102}
+  panelDetalladoUI: {fileID: 980676000}
+  textoTituloDetalle: {fileID: 220546616}
+  textoFuncionSatelite: {fileID: 1338472798}
+  textoAtractivoVR: {fileID: 1322782977}
 --- !u!1 &1322782975
 GameObject:
   m_ObjectHideFlags: 0
@@ -6411,9 +6440,7 @@ MonoBehaviour:
   clima: "Medio Dia con sol despejado con una temperatura de 20 \xB0C"
   funcionSatelite: "Vista del control de la radiaci\xF3n solar, minerales y observaciones
     astron\xF3micas."
-  atractivoVR: "Contraste de tonos rojizos y dorados, Muestras de rocosas \xFAnicas
-    y cielos que est\xE1n despejados."
-  imagenAltaResolucion: {fileID: 0}
+  meAtractivoVR: 
 --- !u!114 &1724764594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8192,3 +8219,4 @@ SceneRoots:
   - {fileID: 1426526178}
   - {fileID: 366756751}
   - {fileID: 1724764589}
+  - {fileID: 1261721024}
