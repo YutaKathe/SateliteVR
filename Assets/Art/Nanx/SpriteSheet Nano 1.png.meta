@@ -138,8 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14e2355e205492a4099d8604531ac29c
-      internalID: -1726984766
+      spriteID: 08b4d0c8201cb2a4589c6769475bffc3
+      internalID: -1367731865
       vertices: []
       indices: 
       edges: []
@@ -160,8 +160,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2e501503c07dd24889693b8015fb7f8
-      internalID: -1558644907
+      spriteID: a4033c5c04449cf4587a531d0e2f8971
+      internalID: -1671793933
       vertices: []
       indices: 
       edges: []
@@ -182,8 +182,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 462a87402907a124e9683396b2be02ff
-      internalID: -1505570501
+      spriteID: 66fd1cf06478505448203e8cc694c4a4
+      internalID: 553745456
       vertices: []
       indices: 
       edges: []
@@ -204,8 +204,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 361e26818a8336946a1d6b5c1e3766c6
-      internalID: 1892183520
+      spriteID: fea87856fc6f8b9488f3ce7c287e90c5
+      internalID: 695011302
       vertices: []
       indices: 
       edges: []
@@ -226,8 +226,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9d173fe32a54944cac4626a7b788231
-      internalID: -1760156015
+      spriteID: aaddcfe58da84e14cb875ca65d4809c6
+      internalID: 1212822499
       vertices: []
       indices: 
       edges: []
@@ -248,8 +248,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5ce67c90bdce664ba39f0cc9b7dc2a6
-      internalID: 861554693
+      spriteID: c9115c1b8dd65f64eac3dc9c2ab2c418
+      internalID: -279243488
       vertices: []
       indices: 
       edges: []
@@ -270,14 +270,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 210abba229346d74ba84e2a193f024a5
-      internalID: -1561925458
+      spriteID: 0dff3177770fe6b439e67ff4bc25f6ff
+      internalID: -1312314557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: SpriteSheet Nano 1_7
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 760
+        width: 238
+        height: 380
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 046ee1923f0c379449a1a0b042732aa4
+      internalID: -806667389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpriteSheet Nano 1_8
       rect:
         serializedVersion: 2
         x: 0
@@ -292,14 +314,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6dac33994d0bdbe4a9b20d4034d0314b
-      internalID: 2145272187
+      spriteID: 4b70cc93c170eeb499adc978651cc318
+      internalID: -1732240229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_8
+      name: SpriteSheet Nano 1_9
       rect:
         serializedVersion: 2
         x: 238
@@ -314,14 +336,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 377ff22e5dd5ff843a71c87de12ae362
-      internalID: 56351867
+      spriteID: 7a06b2e8bbf312a49b6454f33293e54b
+      internalID: 16264454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_9
+      name: SpriteSheet Nano 1_10
       rect:
         serializedVersion: 2
         x: 476
@@ -336,14 +358,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bc2511d94499f54bbf23a7fcddf30f5
-      internalID: 1123460251
+      spriteID: 9ceb89065bd19e041a95cbb37d47624b
+      internalID: 1764444794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_10
+      name: SpriteSheet Nano 1_11
       rect:
         serializedVersion: 2
         x: 714
@@ -358,14 +380,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f7135b38e0c1f444a44e9c68eb93c7b
-      internalID: -1883931259
+      spriteID: 7e34820e573c8a14a8385e581e89a214
+      internalID: 953160109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_11
+      name: SpriteSheet Nano 1_12
       rect:
         serializedVersion: 2
         x: 952
@@ -380,14 +402,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60060fc6e2a46c941b69a562af43d2c1
-      internalID: 1737118311
+      spriteID: a10fa486249d5d942a421682992e26ec
+      internalID: 2092621651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_12
+      name: SpriteSheet Nano 1_13
       rect:
         serializedVersion: 2
         x: 1190
@@ -402,14 +424,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a13de4ad63661c46b66bf02981cc06e
-      internalID: 43690146
+      spriteID: 2e5c4bbe4c5029547b70789c59e9afa0
+      internalID: 249254856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_13
+      name: SpriteSheet Nano 1_14
       rect:
         serializedVersion: 2
         x: 1428
@@ -424,14 +446,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d7a74de4c65aa640ad69a53c9099a66
-      internalID: 562006421
+      spriteID: 4c4e40a270b5b8549a1d16664b0d02d8
+      internalID: 1486381266
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_14
+      name: SpriteSheet Nano 1_15
       rect:
         serializedVersion: 2
         x: 1666
@@ -446,14 +468,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bff5eb5019f33f4288a02798912d4a0
-      internalID: 2037526807
+      spriteID: 9b9b8d96247cf314da80f3257d8924b1
+      internalID: -1790119031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_15
+      name: SpriteSheet Nano 1_16
       rect:
         serializedVersion: 2
         x: 0
@@ -468,14 +490,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba81bf4908c9dd04e862f93b6ce717d7
-      internalID: -694944945
+      spriteID: 567235826fae668478ca78fd8beae9a4
+      internalID: 1220366532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_16
+      name: SpriteSheet Nano 1_17
       rect:
         serializedVersion: 2
         x: 238
@@ -490,14 +512,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85438e876cacff84b8d0d97095c0ac3f
-      internalID: -1588803952
+      spriteID: 87e7320953be1684f9510c6db08bd1ba
+      internalID: 1562815061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_17
+      name: SpriteSheet Nano 1_18
       rect:
         serializedVersion: 2
         x: 476
@@ -512,14 +534,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f50be79e0979b249b8efc584c883ad3
-      internalID: -141760804
+      spriteID: 4fd83efd7f559d84bbe7587f5de9f326
+      internalID: 957126153
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet Nano 1_18
+      name: SpriteSheet Nano 1_19
       rect:
         serializedVersion: 2
         x: 714
@@ -534,8 +556,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 097d79b4c8d4993499a96ef32b4aa110
-      internalID: -1961878013
+      spriteID: 892cdbb3c953e0747abbbf04fb25dd2e
+      internalID: 1951239400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpriteSheet Nano 1_20
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 238
+        height: 380
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7126f0aaf182c2749beb86535ff7314b
+      internalID: -785445236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpriteSheet Nano 1_21
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 0
+        width: 238
+        height: 380
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 176e727542f0bc94b90fe7422de9bdaa
+      internalID: -1412223212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpriteSheet Nano 1_22
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 0
+        width: 238
+        height: 380
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b380759f1162b442a274643cf62ef72
+      internalID: -636808935
       vertices: []
       indices: 
       edges: []
@@ -544,7 +632,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 4c1e21ce8c99b744da2df422357d14b0
+    spriteID: 9ded672fdb27cc844b72ae33e59ed801
     internalID: 0
     vertices: []
     indices: 
@@ -554,25 +642,29 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SpriteSheet Nano 1_0: -1726984766
-      SpriteSheet Nano 1_1: -1558644907
-      SpriteSheet Nano 1_10: -1883931259
-      SpriteSheet Nano 1_11: 1737118311
-      SpriteSheet Nano 1_12: 43690146
-      SpriteSheet Nano 1_13: 562006421
-      SpriteSheet Nano 1_14: 2037526807
-      SpriteSheet Nano 1_15: -694944945
-      SpriteSheet Nano 1_16: -1588803952
-      SpriteSheet Nano 1_17: -141760804
-      SpriteSheet Nano 1_18: -1961878013
-      SpriteSheet Nano 1_2: -1505570501
-      SpriteSheet Nano 1_3: 1892183520
-      SpriteSheet Nano 1_4: -1760156015
-      SpriteSheet Nano 1_5: 861554693
-      SpriteSheet Nano 1_6: -1561925458
-      SpriteSheet Nano 1_7: 2145272187
-      SpriteSheet Nano 1_8: 56351867
-      SpriteSheet Nano 1_9: 1123460251
+      SpriteSheet Nano 1_0: -1367731865
+      SpriteSheet Nano 1_1: -1671793933
+      SpriteSheet Nano 1_10: 1764444794
+      SpriteSheet Nano 1_11: 953160109
+      SpriteSheet Nano 1_12: 2092621651
+      SpriteSheet Nano 1_13: 249254856
+      SpriteSheet Nano 1_14: 1486381266
+      SpriteSheet Nano 1_15: -1790119031
+      SpriteSheet Nano 1_16: 1220366532
+      SpriteSheet Nano 1_17: 1562815061
+      SpriteSheet Nano 1_18: 957126153
+      SpriteSheet Nano 1_19: 1951239400
+      SpriteSheet Nano 1_2: 553745456
+      SpriteSheet Nano 1_20: -785445236
+      SpriteSheet Nano 1_21: -1412223212
+      SpriteSheet Nano 1_22: -636808935
+      SpriteSheet Nano 1_3: 695011302
+      SpriteSheet Nano 1_4: 1212822499
+      SpriteSheet Nano 1_5: -279243488
+      SpriteSheet Nano 1_6: -1312314557
+      SpriteSheet Nano 1_7: -806667389
+      SpriteSheet Nano 1_8: -1732240229
+      SpriteSheet Nano 1_9: 16264454
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
