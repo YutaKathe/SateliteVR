@@ -1,0 +1,1 @@
+{"version":2,"commands":[{"yarnName":"anim","definitionName":"Play","fileName":"SateliteVR\\Assets\\Art\\Nanx\\Nano_Script.cs","language":"csharp","async":false,"containsErrors":false,"location":{"start":{"line":13,"character":4},"end":{"line":17,"character":5}},"parameters":[{"name":"expressions","isParamsArray":false,"type":"string"}]}],"functions":[]}
