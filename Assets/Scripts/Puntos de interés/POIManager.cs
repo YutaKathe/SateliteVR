@@ -10,8 +10,8 @@ public class POIManager : MonoBehaviour
     [Tooltip("Tiempo en segundos entre cada LETRA (efecto máquina de escribir)")]
     public float velocidadLetra = 0.03f;
 
-    [Tooltip("Pausa en segundos entre un CAMPO de texto y el siguiente")]
-    public float tiempoEntreCampos = 0.5f;
+    [Tooltip("Pausa en segundos entre un paso y el siguiente")]
+    public float tiempoEntreCampos = 0.4f;
 
     [Header("--- Canvas 1: Panel Resumido (Junto al Pin) ---")]
     public GameObject panelResumidoUI;
@@ -40,20 +40,23 @@ public class POIManager : MonoBehaviour
 
     public void MostrarInformacion(POIPin pin)
     {
+        // Detiene de forma absoluta la animación previa si existía
         if (animacionTextoCoroutine != null)
         {
             StopCoroutine(animacionTextoCoroutine);
+            animacionTextoCoroutine = null;
         }
 
-        animacionTextoCoroutine = StartCoroutine(SecuenciaMostrarInformacion(pin));
+        // Inicia la corrutina limpiamente
+        animacionTextoCoroutine = StartCoroutine(SecuenciaMostrarInformacionSimultanea(pin));
     }
 
-    private IEnumerator SecuenciaMostrarInformacion(POIPin pin)
+    private IEnumerator SecuenciaMostrarInformacionSimultanea(POIPin pin)
     {
-        // 1. Limpieza inicial de campos
+        // 1. Limpieza estricta de textos
         LimpiarTextos();
 
-        // 2. Activar y posicionar Canvas Resumido
+        // 2. Encender y posicionar Canvas Resumido
         if (panelResumidoUI != null)
         {
             panelResumidoUI.transform.position = pin.transform.position + pin.uiOffset;
@@ -61,43 +64,50 @@ public class POIManager : MonoBehaviour
             panelResumidoUI.SetActive(true);
         }
 
-        // 3. Activar Canvas Detallado
+        // 3. Encender Canvas Detallado
         if (panelDetalladoUI != null)
         {
             panelDetalladoUI.SetActive(true);
         }
 
-        // 4. Secuencia letra por letra de cada campo
-        // Título / Nombre (Aparece en ambos Canvas a la vez)
-        yield return StartCoroutine(EscribirTextoSecuencial(textoResumidoNombre, pin.nombrePOI));
-        if (textoTituloDetalle != null) textoTituloDetalle.text = pin.nombrePOI;
+        // 4. ANIMACIÓN SIMULTÁNEA CONTROLADA
+
+        // Paso 1: Títulos
+        Coroutine c1 = StartCoroutine(EscribirTextoSecuencial(textoResumidoNombre, pin.nombrePOI));
+        Coroutine c2 = (textoTituloDetalle != null && textoTituloDetalle != textoResumidoNombre)
+            ? StartCoroutine(EscribirTextoSecuencial(textoTituloDetalle, pin.nombrePOI))
+            : null;
+
+        if (c1 != null) yield return c1;
+        if (c2 != null) yield return c2;
         yield return new WaitForSeconds(tiempoEntreCampos);
 
-        // Ubicación
-        yield return StartCoroutine(EscribirTextoSecuencial(textoResumidoUbicacion, "Ubicación: " + pin.ubicacion));
+        // Paso 2: Ubicación y Función Satelital
+        Coroutine cUbi = StartCoroutine(EscribirTextoSecuencial(textoResumidoUbicacion, "Ubicación: " + pin.ubicacion));
+        Coroutine cSat = StartCoroutine(EscribirTextoSecuencial(textoFuncionSatelite, pin.funcionSatelite));
+
+        if (cUbi != null) yield return cUbi;
+        if (cSat != null) yield return cSat;
         yield return new WaitForSeconds(tiempoEntreCampos);
 
-        // Clima
-        yield return StartCoroutine(EscribirTextoSecuencial(textoResumidoClima, "Clima: " + pin.clima));
-        yield return new WaitForSeconds(tiempoEntreCampos);
+        // Paso 3: Clima y Atractivo VR
+        Coroutine cCli = StartCoroutine(EscribirTextoSecuencial(textoResumidoClima, "Clima: " + pin.clima));
+        Coroutine cVR = StartCoroutine(EscribirTextoSecuencial(textoAtractivoVR, pin.meAtractivoVR));
 
-        // Función Satelital
-        yield return StartCoroutine(EscribirTextoSecuencial(textoFuncionSatelite, pin.funcionSatelite));
-        yield return new WaitForSeconds(tiempoEntreCampos);
-
-        // Atractivo VR
-        yield return StartCoroutine(EscribirTextoSecuencial(textoAtractivoVR, pin.meAtractivoVR));
+        if (cCli != null) yield return cCli;
+        if (cVR != null) yield return cVR;
     }
 
-    // Corrutina auxiliar que escribe un texto letra por letra
     private IEnumerator EscribirTextoSecuencial(TextMeshProUGUI elementoTexto, string textoCompleto)
     {
         if (elementoTexto == null || string.IsNullOrEmpty(textoCompleto)) yield break;
 
         elementoTexto.text = "";
-        foreach (char letra in textoCompleto)
+
+        // Construimos el texto letra a letra sin solapamientos
+        for (int i = 0; i < textoCompleto.Length; i++)
         {
-            elementoTexto.text += letra;
+            elementoTexto.text = textoCompleto.Substring(0, i + 1);
             yield return new WaitForSeconds(velocidadLetra);
         }
     }
@@ -118,6 +128,7 @@ public class POIManager : MonoBehaviour
         if (animacionTextoCoroutine != null)
         {
             StopCoroutine(animacionTextoCoroutine);
+            animacionTextoCoroutine = null;
         }
 
         LimpiarTextos();
