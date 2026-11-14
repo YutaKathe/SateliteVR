@@ -1397,6 +1397,7 @@ Transform:
   - {fileID: 5048825128668076083}
   - {fileID: 505632339710516888}
   - {fileID: 2748540287004456145}
+  - {fileID: 950475952}
   m_Father: {fileID: 39876490}
   m_LocalEulerAnglesHint: {x: 0, y: 279.595, z: 0}
 --- !u!65 &97104958
@@ -3124,7 +3125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: Torres del Paine
   ubicacion: "Magallanes y Ant\xE1rtica Chilena"
   clima: "Dia nublado con bajas   temperaturas, alta humedad y fuertes vientos con
@@ -6202,8 +6203,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 688.73926, y: 39.813465}
-  m_SizeDelta: {x: 473.8207, y: 731.1801}
+  m_AnchoredPosition: {x: 673.6412, y: -24.3734}
+  m_SizeDelta: {x: 572.7075, y: 859.5538}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &741944073
 MonoBehaviour:
@@ -8746,20 +8747,20 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 950475947}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1.0000001}
-  m_LocalPosition: {x: 0, y: 0, z: -0.459}
-  m_LocalScale: {x: 0.0009999999, y: 0.0009999999, z: 0.0009999999}
+  m_LocalRotation: {x: 0, y: -0.6454879, z: -0, w: -0.76377046}
+  m_LocalPosition: {x: 0, y: 0, z: -1.551}
+  m_LocalScale: {x: 0.001, y: 0.0009999999, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1252413554}
   - {fileID: 1256480707}
   - {fileID: 427116544}
   - {fileID: 1954722153}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 97104957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1.698, y: 1.425}
+  m_AnchoredPosition: {x: 0.09, y: -0.571}
   m_SizeDelta: {x: 1521.5498, y: 849.5886}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &970816418
@@ -9036,7 +9037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: Parque Nacional Yosemite (El Capitan & Half Dome)
   ubicacion: California
   clima: "D\xEDa con cielos despejados, con una temperatura de 15 \xB0C."
@@ -9511,7 +9512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: Valle del Elqui
   ubicacion: "Regi\xF3n de Coquimbo"
   clima: "Cielo despejado con un clima c\xE1lido y soleado, rondando con temperaturas
@@ -9894,7 +9895,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: Parque Nacional Yellowstone
   ubicacion: Wyoming / Montana
   clima: "D\xEDa nublado con vientos helados mientras que reci\xE9n est\xE1 nevando
@@ -13438,7 +13439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: Parque Nacional de los Glaciares (Glacier National Park)
   ubicacion: Montana
   clima: "Dia nublado, tapado en nieve pero sin tormentas, lluvia de nieve peque\xF1a
@@ -14999,7 +15000,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: "La Gran Pir\xE1mide de Guiza"
   ubicacion: El Cairo / Guiza, Egipto
   clima: "Atardecer con nubes blancas y vientos controlados, temperaturas de 9 \xB0C."
@@ -15064,7 +15065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: "El Gran Ca\xF1\xF3n (Grand Canyon)"
   ubicacion: Arizona
   clima: "D\xEDa templado y c\xE1lido con temperaturas de 18 \xB0C."
@@ -15124,7 +15125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: El Coliseo de Roma
   ubicacion: Roma, Italia
   clima: "Un d\xEDa agradable y despejado con temperaturas c\xE1lidas de 15 \xB0C."
@@ -15269,7 +15270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: La gran muralla China
   ubicacion: "Pek\xEDn / Norte de China"
   clima: "D\xEDa nublado y lluvia un poco intensa con bajas temperaturas de 4 \xB0C."
@@ -15329,7 +15330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: "Chich\xE9n Itz\xE1"
   ubicacion: "Yucat\xE1n, M\xE9xico"
   clima: "Cielo muy poco despejado con nubes oscuras y vientos un poco fuertes, temperaturas
@@ -15475,7 +15476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: Desierto de Atacama & Valle de la Luna
   ubicacion: Antofagasta / Atacama
   clima: "Medio d\xEDa con sol despejado con altas y c\xE1lidas, oscilando entre
@@ -15622,7 +15623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3297151ca4937cd4ab7dddc2ce915f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiOffset: {x: 1.698, y: 1.425, z: -0.459}
+  uiOffset: {x: 0.9, y: 0.03, z: -0.79}
   nombrePOI: "Volc\xE1n Osorno y Lago Llanquihue"
   ubicacion: "Regi\xF3n de Los Lagos"
   clima: "Un d\xEDa lluvioso y fr\xEDo como un d\xEDa promedio, mientras que las
@@ -15664,4 +15665,3 @@ SceneRoots:
   - {fileID: 888293955}
   - {fileID: 1674284965}
   - {fileID: 734962112}
-  - {fileID: 950475952}
