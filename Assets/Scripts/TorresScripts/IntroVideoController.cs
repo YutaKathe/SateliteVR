@@ -14,11 +14,14 @@ public class IntroVideoController : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private Transform targetPoint;
 
-
     [Header("Locomoción del Jugador")]
     public Behaviour[] locomotionComponents;
 
+    [Header("Control de Operador")]
+    [SerializeField] private KeyCode skipVideoKey = KeyCode.Space;
+
     private Material fadeMaterial;
+    private bool transitionStarted = false;
 
     private void Start()
     {
@@ -35,12 +38,34 @@ public class IntroVideoController : MonoBehaviour
         }
     }
 
-    private void OnVideoFinished(VideoPlayer vd)
+    private void Update()
+    {
+        // Permite al operador saltar la intro con Barra Espaciadora
+        if (!transitionStarted && Input.GetKeyDown(skipVideoKey))
+        {
+            OnVideoFinished(videoPlayer);
+        }
+    }
+
+    private void OnDestroy()
     {
         if (videoPlayer != null)
         {
-            Destroy(videoPlayer.gameObject);
+            videoPlayer.loopPointReached -= OnVideoFinished;
         }
+    }
+
+    private void OnVideoFinished(VideoPlayer vd)
+    {
+        if (transitionStarted) return;
+        transitionStarted = true;
+
+        if (videoPlayer != null)
+        {
+            videoPlayer.Stop();
+            videoPlayer.gameObject.SetActive(false);
+        }
+
         TeleportPlayer();
         StartCoroutine(FadeOutAndCleanup());
     }
@@ -64,20 +89,20 @@ public class IntroVideoController : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float alpha = Mathf.Lerp(1.0f, 0.0f, elapsedTime / fadeDuration);
-
             Color newColor = new Color(initialColor.r, initialColor.g, initialColor.b, alpha);
             fadeMaterial.SetColor(colorPropId, newColor);
-
             yield return null;
         }
 
         FinalizeTransition();
-       
     }
 
     public void TeleportPlayer()
     {
-        player.position = targetPoint.position;
+        if (player != null && targetPoint != null)
+        {
+            player.position = targetPoint.position;
+        }
     }
 
     private void FinalizeTransition()
@@ -86,10 +111,8 @@ public class IntroVideoController : MonoBehaviour
 
         if (blackEnvironment != null)
         {
-            Destroy(blackEnvironment);
+            blackEnvironment.SetActive(false);
         }
-
-        //Destroy(gameObject);
     }
 
     private void SetMovementEnabled(bool state)

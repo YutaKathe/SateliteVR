@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed35f00cd62f524a951bc0a9283a5b4, type: 3}
   m_Name: PuntosInteres 4
   m_EditorClassIdentifier: 
-  point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  point: {fileID: 2455639730881692936, guid: b40b6c07b36f76b418556c14fcf5ec9b, type: 3}
+  imageUbic: {fileID: 2800000, guid: 693a4710ac0dc5643bb2122bdd9fc2e1, type: 3}
+  nombre: "El Gran Ca\xF1\xF3n (Grand Canyon)"
+  Ubicacion: Arizona
+  dato: "Geolog\xEDa terrestre, erosi\xF3n que se causa por el agua y la creaci\xF3n
+    de mapas topogr\xE1ficos en 3D."

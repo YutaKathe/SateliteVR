@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed35f00cd62f524a951bc0a9283a5b4, type: 3}
   m_Name: PuntosInteres 5
   m_EditorClassIdentifier: 
-  point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  point: {fileID: 3391612050797031470, guid: 656222e6e93f86d42b919f7d8fd0e1b4, type: 3}
+  imageUbic: {fileID: 2800000, guid: 25273cb970692b742b5d17a5c3ca824c, type: 3}
+  nombre: Parque Nacional Yellowstone
+  Ubicacion: Wyoming / Montana
+  dato: Geotermia, monitoreo de supervolcanes y actividad hidrotermal.

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed35f00cd62f524a951bc0a9283a5b4, type: 3}
   m_Name: PuntosInteres 2
   m_EditorClassIdentifier: 
-  point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  point: {fileID: 7942016122861159646, guid: 7b8c80daba1248a40a3227a0cc82402e, type: 3}
+  imageUbic: {fileID: 2800000, guid: da7dd4d9a50c62a4cbf1f35fd9c3b05d, type: 3}
+  nombre: Torres del Paine
+  Ubicacion: "Magallanes y Ant\xE1rtica Chilena"
+  dato: "Seguimiento de glaciares, cambio clim\xE1tico y flora/fauna nativa."

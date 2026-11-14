@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed35f00cd62f524a951bc0a9283a5b4, type: 3}
   m_Name: PuntosInteres 7
   m_EditorClassIdentifier: 
-  point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  point: {fileID: 8488394752326099485, guid: 9a66d0a96ddf52c4dbdbca57cea1a5d1, type: 3}
+  imageUbic: {fileID: 2800000, guid: 856d68882bc00284fad5c067fbb49ac7, type: 3}
+  nombre: Parque Nacional de los Glaciares (Glacier National Park)
+  Ubicacion: Montana
+  dato: "Medici\xF3n del retroceso glaciar y reservas de agua dulce."

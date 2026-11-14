@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: PuntosInteres 8
   m_EditorClassIdentifier: 
   point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  imageUbic: {fileID: 2800000, guid: 009538c5a4ec7b849be6a5b11a65079e, type: 3}
+  nombre: La gran muralla China
+  Ubicacion: "Pek\xEDn / Norte de China"
+  dato: "Seguimiento del deterioro estructural, erosi\xF3n del relieve y mapeo de
+    tramos remotos en 3D. "

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class TerminalStateManager : MonoBehaviour
 {
@@ -9,18 +8,26 @@ public class TerminalStateManager : MonoBehaviour
     [SerializeField] private GameObject screenMinigamePanel;  // El panel que contiene las dos imágenes
     [SerializeField] private GameObject screenSuccessPanel;   // Pantalla "SISTEMA RESTAURADO / OPERATIVO"
 
-    [Header("2. Iluminación y Efectos")]
+    [Header("2. Controles Físicos del Minijuego")]
+    [Tooltip("Arrastra aquí los 4 botones físicos (VrButton) que mueven el satélite.")]
+    [SerializeField] private VrButton[] consoleButtons;
+    [Tooltip("Opcional: Arrastra el objeto con SateliteMove para frenarlo al terminar.")]
+    [SerializeField] private SateliteMove sateliteMove;
+    [Tooltip("Opcional: Arrastra el CanvasCollisionDetector para reiniciar su estado al encender.")]
+    [SerializeField] private CanvasCollisionDetector collisionDetector;
+
+    [Header("3. Iluminación y Efectos")]
     [SerializeField] private Light warningLight;
     [SerializeField] private Color errorColor = Color.red;
     [SerializeField] private Color successColor = Color.green;
     [SerializeField] private float strobeSpeed = 4f;         // Velocidad de parpadeo de la alarma
 
-    [Header("3. Sonidos (Configurar en 3D Spatial)")]
+    [Header("4. Sonidos (Configurar en 3D Spatial)")]
     [SerializeField] private AudioSource alarmAudio;          // Sirena en bucle (Loop activado)
     [SerializeField] private AudioSource successChimeAudio;   // Sonido de confirmación/reinicio
     [SerializeField] private AudioSource machineHumAudio;     // Motor o turbina 3D que arranca
 
-    [Header("4. Reacción 3D al Restaurar")]
+    [Header("5. Reacción 3D al Restaurar")]
     [SerializeField] private Animator worldDeviceAnimator;    // Puerta, generador o consola
     [SerializeField] private string successTriggerName = "RestoreSystem";
 
@@ -28,8 +35,8 @@ public class TerminalStateManager : MonoBehaviour
 
     void Start()
     {
-        // Iniciar directamente en estado de alerta (o puedes llamarlo mediante un trigger de entrada)
-        TriggerAlertState();
+        // Inicia con la pantalla apagada y los botones bloqueados
+        ApagarPantalla();
     }
 
     void Update()
@@ -42,15 +49,45 @@ public class TerminalStateManager : MonoBehaviour
         }
     }
 
-    // FASE 1: Se produce el error y se prepara el minijuego
+    public void ApagarPantalla()
+    {
+        isSystemFailing = false;
+
+        // Bloquear botones y frenar el satélite
+        SetBotonesConsola(false);
+
+        if (screenErrorPanel != null) screenErrorPanel.SetActive(false);
+        if (screenMinigamePanel != null) screenMinigamePanel.SetActive(false);
+        if (screenSuccessPanel != null) screenSuccessPanel.SetActive(false);
+
+        if (warningLight != null)
+        {
+            warningLight.enabled = false;
+        }
+
+        if (alarmAudio != null && alarmAudio.isPlaying)
+        {
+            alarmAudio.Stop();
+        }
+    }
+
+    // FASE 1: Se activa cuando llega el evento desde EventListener
     public void TriggerAlertState()
     {
+        if (isSystemFailing) return;
         isSystemFailing = true;
 
-        // Configurar pantallas
+        if (collisionDetector != null)
+        {
+            collisionDetector.ResetCollision();
+        }
+
+        // Encender pantallas y habilitar los botones físicos del minijuego
         if (screenErrorPanel != null) screenErrorPanel.SetActive(true);
         if (screenMinigamePanel != null) screenMinigamePanel.SetActive(true);
         if (screenSuccessPanel != null) screenSuccessPanel.SetActive(false);
+
+        SetBotonesConsola(true);
 
         // Luz de alarma
         if (warningLight != null)
@@ -73,7 +110,28 @@ public class TerminalStateManager : MonoBehaviour
         if (!isSystemFailing) return;
         isSystemFailing = false;
 
+        // Bloquear los botones inmediatamente al ganar para que no sigan sonando ni moviendo el satélite
+        SetBotonesConsola(false);
+
         StartCoroutine(ResolveSequence());
+    }
+
+    private void SetBotonesConsola(bool estado)
+    {
+        if (!estado && sateliteMove != null)
+        {
+            sateliteMove.StopMove();
+        }
+
+        if (consoleButtons == null) return;
+
+        foreach (VrButton boton in consoleButtons)
+        {
+            if (boton != null)
+            {
+                boton.SetHabilitado(estado);
+            }
+        }
     }
 
     private IEnumerator ResolveSequence()
@@ -99,7 +157,6 @@ public class TerminalStateManager : MonoBehaviour
 
         // 5. Encender el entorno 3D (motores, puertas, etc.)
         if (machineHumAudio != null) machineHumAudio.Play();
-
         if (worldDeviceAnimator != null && !string.IsNullOrEmpty(successTriggerName))
         {
             worldDeviceAnimator.SetTrigger(successTriggerName);

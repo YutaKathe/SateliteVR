@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class DetectorZone : MonoBehaviour
 {
@@ -8,12 +9,13 @@ public class DetectorZone : MonoBehaviour
     [Header("Referencia a la Pantalla")]
     [SerializeField] private ScreenDisplay pantalla;
 
+    [Header("Evento para Ciclo de Juego")]
+    public UnityEvent onPuntoInteresMostrado;
+
     private void OnTriggerEnter(Collider other)
     {
-        // 1. Si no tiene la etiqueta correcta, se ignora de inmediato
         if (!other.CompareTag(tagObjetivo)) return;
 
-        // 2. Busca el componente en el objeto o en su padre
         CylinderItem cilindro = other.GetComponentInParent<CylinderItem>();
 
         if (cilindro == null)
@@ -36,12 +38,12 @@ public class DetectorZone : MonoBehaviour
 
         Debug.Log($"Mostrando información de: {cilindro.Data.nombre}");
         pantalla.MostrarInfo(cilindro.Data);
+        onPuntoInteresMostrado?.Invoke();
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (!other.CompareTag(tagObjetivo)) { return; }
-
-        if (pantalla != null) { pantalla.LimpiarPantalla(); }
+        if (!other.CompareTag(tagObjetivo)) return;
+        if (pantalla != null) pantalla.LimpiarPantalla();
     }
 }

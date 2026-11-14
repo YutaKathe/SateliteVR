@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed35f00cd62f524a951bc0a9283a5b4, type: 3}
   m_Name: PuntosInteres 1
   m_EditorClassIdentifier: 
-  point: {fileID: 0}
-  nombre: 
-  Ubicacion: 
-  dato: 
+  point: {fileID: 5554620064470308316, guid: 48e6abcf1f8bb074e9409715a32da27c, type: 3}
+  imageUbic: {fileID: 2800000, guid: 2c07d0894ab1d924abe0e26787acbdaf, type: 3}
+  nombre: "Volc\xE1n Osorno y Lago Llanquihue"
+  Ubicacion: "Regi\xF3n de Los Lagos"
+  dato: "Seguimiento de  actividades volc\xE1nicas, nieve y prevenci\xF3n de riesgos."
