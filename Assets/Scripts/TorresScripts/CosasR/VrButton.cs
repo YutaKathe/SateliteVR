@@ -12,7 +12,28 @@ public class VrButton : MonoBehaviour
     public float deadTime = 0.2f; // Reducido para evitar retrasos al soltar
     public bool deadTimeActive = false;
 
+    [Header("Audio del Botón")]
+    [SerializeField] private AudioSource buttonAudioSource;
+    [Tooltip("Sonido al hundir/presionar el botón.")]
+    [SerializeField] private AudioClip pressSound;
+    [Tooltip("Opcional: Sonido al soltar el botón.")]
+    [SerializeField] private AudioClip releaseSound;
+
     public UnityEvent onPressed, onReleased;
+
+    private void Awake()
+    {
+        if (buttonAudioSource == null)
+        {
+            buttonAudioSource = GetComponent<AudioSource>();
+            if (buttonAudioSource == null)
+            {
+                buttonAudioSource = gameObject.AddComponent<AudioSource>();
+                buttonAudioSource.playOnAwake = false;
+                buttonAudioSource.spatialBlend = 1f; // 3D para que suene desde la posición del botón
+            }
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -20,6 +41,11 @@ public class VrButton : MonoBehaviour
 
         if (other.CompareTag("Button") && !deadTimeActive)
         {
+            if (buttonAudioSource != null && pressSound != null)
+            {
+                buttonAudioSource.PlayOneShot(pressSound);
+            }
+
             onPressed?.Invoke();
             Debug.Log("se toco");
         }
@@ -31,6 +57,11 @@ public class VrButton : MonoBehaviour
 
         if (other.CompareTag("Button"))
         {
+            if (buttonAudioSource != null && releaseSound != null)
+            {
+                buttonAudioSource.PlayOneShot(releaseSound);
+            }
+
             onReleased?.Invoke();
             Debug.Log("se solto");
             StartCoroutine(WaitForDeadTime());
