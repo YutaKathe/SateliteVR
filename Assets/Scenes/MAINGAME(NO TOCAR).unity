@@ -4329,7 +4329,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -5307505708519823359, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1629329463}
   m_SourcePrefab: {fileID: 100100000, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
 --- !u!4 &399304932 stripped
 Transform:
@@ -9849,7 +9852,11 @@ MonoBehaviour:
   - {fileID: 222654723}
   - {fileID: 43232820}
   - {fileID: 41927926}
-  skipVideoKey: 32
+  esperarEspacioParaIniciar: 1
+  permitirSaltarVideoConEspacio: 1
+  operatorKey: 32
+  iaFollower: {fileID: 0}
+  textAnim: {fileID: 0}
 --- !u!114 &1066171394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9864,212 +9871,223 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _textMeshPro: {fileID: 346286835}
   stringArray:
-  - "[HAPPY] \xA1Hola!"
+  - "[HAPPY][AUDIO:1] \xA1Hola!"
   - "[NORMAL] deja me presento, me llamo Nano y ser\xE9 tu gu\xEDa en esta actividad
     y entorno virtual"
-  - '[ACTUALLY] Bien, para empezar'
+  - '[ACTUALLY][AUDIO:2]  Bien, para empezar'
   - "[NORMAL]como sabr\xE1s est\xE1s en el CEN y en esta actividad te mostraremos
     sobre los sat\xE9lites, as\xED puedes conocer c\xF3mo es la vida de ellos, creados
     aqu\xED hasta su fin de servicio."
-  - '[NORMAL] Mira a tu alrededor,tienes el planeta delante de ti, tienes los paneles
-    con sus botones, los usaremos para algo interesante.'
-  - "[EXCITED] \xA1Para manejar nuestro sat\xE9lite! "
+  - '[NORMAL][AUDIO:3]  Mira a tu alrededor,tienes el planeta delante de ti, tienes
+    los paneles con sus botones, los usaremos para algo interesante.'
+  - "[EXCITED][AUDIO:4]  \xA1Para manejar nuestro sat\xE9lite! "
   - "[ACTUALLY] ver\xE1s, te ense\xF1ar\xE9 lo que hacen los sat\xE9lites creados
     aqu\xED en el CEN "
-  - '[EXCITED] Bien, probemos el entorno'
+  - '[EXCITED][AUDIO:5]  Bien, probemos el entorno'
   - "[NORMAL] \xE9ste ser\xE1 un peque\xF1o tutorial express, ahora intenta moverte
     con el an\xE1logo derecho. Con cuidado que puede llegar a ser mareante."
-  - "[NORMAL] \xA1Perfecto!, ahora prueba presionar los botones"
-  - '[HAPPY] Bien hecho'
+  - "[NORMAL][AUDIO:6]  \xA1Perfecto!, ahora prueba presionar los botones"
+  - '[HAPPY] [AUDIO:48] Bien hecho'
   - "[NORMAL] ahora agarre el globo terr\xE1queo aqu\xED presente, giral\xF3"
-  - "[HAPPY] S\xF3lo esas cosas necesitaremos para esta actividad"
+  - "[HAPPY] [AUDIO:7] S\xF3lo esas cosas necesitaremos para esta actividad"
   - '[NORMAL] ahora empecemos la parte divertida'
   - "[EXCITED] \xA1EL LANZAMIENTO DEL SAT\xC9LITE!"
-  - "[ACTUALLY] En realidad, no lanzamos nuestros sat\xE9lites aqu\xED en el pa\xEDs,
-    los enviamos a Estados Unidos para ser lanzados"
-  - '[NORMAL] Bueno, dejando los datos'
+  - "[ACTUALLY][AUDIO:8]  En realidad, no lanzamos nuestros sat\xE9lites aqu\xED
+    en el pa\xEDs, los enviamos a Estados Unidos para ser lanzados"
+  - '[NORMAL][AUDIO:9]  Bueno, dejando los datos'
   - "[EXCITED] \xA1Que empiece el lanzamiento!"
-  - "[EXCITED] \xBFViste eso?, fue genial, \xBFno?"
-  - "[NORMAL] Mira en el globo terr\xE1queo, arriba, hay un sat\xE9lite"
+  - "[VIDEO:0] [EXCITED] [AUDIO:10] \xBFViste eso?, fue genial, \xBFno?"
+  - "[NORMAL] [AUDIO:11] Mira en el globo terr\xE1queo, arriba, hay un sat\xE9lite"
   - '[HAPPY] Ese es el nuestro'
-  - '[NORMAL] Bien, ahora hay que moverlo'
+  - '[NORMAL] [AUDIO:12] Bien, ahora hay que moverlo'
   - "[HAPPY] s\xED, moverlo"
   - "[WORRY] en realidad un sat\xE9lite no se mueve, sino que ya tiene su ruta"
   - "[NORMAL] Te dar\xE1s cuenta de que un lanzamiento tiene un gran trabajo detr\xE1s."
-  - "[ACTUALLY] Ver\xE1s, normalmente se planea su ruta, se hacen c\xE1lculos"
+  - "[ACTUALLY] [AUDIO:13] Ver\xE1s, normalmente se planea su ruta, se hacen c\xE1lculos"
   - "[WORRY] ya que los sat\xE9lites no son como un avi\xF3n o auto que puedas controlar"
-  - "[NORMAL] Al ser lanzados \xE9stos se mueven gracias a la gravedad"
+  - "[NORMAL] [AUDIO:14] Al ser lanzados \xE9stos se mueven gracias a la gravedad"
   - "[ACTUALLY] y \u201Ccaen\u201D de manera permanente logrando que orbiten alrededor
     de nuestro planeta"
   - "[NORMAL] Al menos esa es la explicaci\xF3n masticada y m\xE1s corta."
-  - "[NORMAL] \xBFY c\xF3mo sabemos d\xF3nde est\xE1n?, digamos que se les implementan
-    m\xE9todos de localizaci\xF3n, normalmente se usan de manera simult\xE1nea"
+  - "[NORMAL] [AUDIO:15] \xBFY c\xF3mo sabemos d\xF3nde est\xE1n?, digamos que se
+    les implementan m\xE9todos de localizaci\xF3n, normalmente se usan de manera
+    simult\xE1nea"
   - "[ACTUALLY] como el receptor de GPS, que es como un GPS personal, pero especial
     para sat\xE9lites."
-  - "[NORMAL] Telemetr\xEDa y Raging, es cuando el sat\xE9lite pasa sobre Chile y 
-    se comunica con las Estaciones Terrenas"
+  - "[NORMAL][AUDIO:16]  Telemetr\xEDa y Raging, es cuando el sat\xE9lite pasa sobre
+    Chile y  se comunica con las Estaciones Terrenas"
   - "[ACTUALLY] la Telemetr\xEDa es el env\xEDo de datos por ondas de radio desde
     el sat\xE9lite hacia la Tierra. Entre esos datos, el sat\xE9lite manda las coordenadas
     exactas que registr\xF3 su GPS."
-  - "[NORMAL] Raging o medici\xF3n de distancia"
+  - "[NORMAL] [AUDIO:17] Raging o medici\xF3n de distancia"
   - "[ACTUALLY] es calcular la distancia de un objeto midiendo cu\xE1nto tiempo tarda
     en ir y volver una se\xF1al."
-  - "[NORMAL] Propagaci\xF3n Orbital y datos TLE, este m\xE9todo se usa cuando el
-    sat\xE9lite no est\xE1 cerca de Chile"
+  - "[NORMAL] [AUDIO:18] Propagaci\xF3n Orbital y datos TLE, este m\xE9todo se usa
+    cuando el sat\xE9lite no est\xE1 cerca de Chile"
   - "[ACTUALLY] Datos TLE o Datos Two-Line Element, es un archivo de texto est\xE1ndar
     de dos l\xEDneas que contiene los n\xFAmeros exactos de la \xF3rbita del sat\xE9lite,
     su inclinaci\xF3n, altura y velocidad"
   - "[HAPPY] Estos datos se actualizan todos los d\xEDas en redes internacionales
     de radares espaciales, como la Red de Vigilancia Espacial de EE. UU."
-  - "[NORMAL] Mientras que la Propagaci\xF3n orbital es el c\xE1lculo matem\xE1tico
-    que hace el software del centro de control"
+  - "[NORMAL][AUDIO:19]  Mientras que la Propagaci\xF3n orbital es el c\xE1lculo
+    matem\xE1tico que hace el software del centro de control"
   - "[ACTUALLY] Toma los datos TLE y aplica las leyes de la f\xEDsica (gravedad y
     velocidad) para proyectar en un mapa en tiempo real en qu\xE9 punto exacto del
     planeta va el sat\xE9lite, incluso cuando no hay contacto por radio con \xE9l."
-  - "[WORRY] Pero nosotros haremos trampa para mover nuestro sat\xE9lite, podr\xE1s
-    mover el planeta y tenemos una vista en tiempo real, en esta simulaci\xF3n"
+  - "[WORRY] [AUDIO:20] Pero nosotros haremos trampa para mover nuestro sat\xE9lite,
+    podr\xE1s mover el planeta y tenemos una vista en tiempo real, en esta simulaci\xF3n"
   - '[HAPPY] bueno suficiente charla educativa'
   - "[EXCITED][PAUSE] \xA1Vamos!, \xA1mueve el planeta!"
-  - "[NORMAL] Dentro de los tipos de sat\xE9lites que se hacen aqu\xED en el CEN
-    algunos son de demostraci\xF3n tecnol\xF3gica"
+  - "[NORMAL][AUDIO:21] Dentro de los tipos de sat\xE9lites que se hacen aqu\xED
+    en el CEN algunos son de demostraci\xF3n tecnol\xF3gica"
   - "[ACTUALLY] son para probar piezas, computadoras, c\xE1maras o sistemas de transmisi\xF3n
     que fueron desarrollados por ingenieros chilenos"
-  - "[HAPPY] Tambi\xE9n hacemos sat\xE9lites de rastreo"
+  - "[HAPPY] [AUDIO:22]Tambi\xE9n hacemos sat\xE9lites de rastreo"
   - "[ACTUALLY] estos est\xE1n dise\xF1ados para detectar, identificar y seguir el
     movimiento de objetos como barcos, aviones o veh\xEDculos desde el espacio"
-  - "[HAPPY] Y finalmente los de observaci\xF3n terrestre que es el que estamos usando
-    en este entorno virtual"
+  - "[HAPPY] [AUDIO:23] Y finalmente los de observaci\xF3n terrestre que es el que
+    estamos usando en este entorno virtual"
   - "[ACTUALLY] funcionan como c\xE1maras gigantes en el espacio que toman fotograf\xEDas
     y escanean la superficie de la Tierra para analizar qu\xE9 est\xE1 pasando en
     el suelo, el mar o la atm\xF3sfera."
-  - "[NORMAL] En esta simulaci\xF3n estamos usando este sat\xE9lite, el de observaci\xF3n
-    terrestre"
+  - "[NORMAL] [AUDIO:24]En esta simulaci\xF3n estamos usando este sat\xE9lite, el
+    de observaci\xF3n terrestre"
   - "[HAPPY] y ahora haremos que cumpla su funci\xF3n, vamos a los puntos de inter\xE9s"
   - "[EXCITED] s\xF3lo debes ayudar al sat\xE9lite moviendo el planeta a esos c\xEDrculos
     que ves en su superficie."
-  - "[HAPPY] Es complicado con el sat\xE9lite siguiendo su trayectoria, pero lo har\xE1s
-    bien"
+  - "[HAPPY] [AUDIO:25]Es complicado con el sat\xE9lite siguiendo su trayectoria,
+    pero lo har\xE1s bien"
   - "[EXCITED] \xA1Suerte!"
-  - "[ALERT][SURPRISE] \xA1Ah! "
+  - "[ALERT][SURPRISE] [AUDIO:26]\xA1Ah! "
   - '[WORRY] visitante no quiero asustarte'
   - "[ANGRY] \xA1Pero tenemos un problema!, \xA1basura espacial! "
-  - "[SURPRISE] \xBFEh?, \xBFcre\xEDste que eso era s\xF3lo de pel\xEDculas?"
+  - "[SURPRISE][AUDIO:27] \xBFEh?, \xBFcre\xEDste que eso era s\xF3lo de pel\xEDculas?"
   - '[WORRY] bueno, aunque no lo creas nuestro planeta cuenta con una gran cantidad
     de basura espacial'
-  - "[WORRY] Con basura espacial nos referimos a viejos sat\xE9lites que a\xFAn rondan
-    por nuestro planeta sin haber ca\xEDdo, a pesar de cumplir su tiempo de vida,
-    tambi\xE9n pueden ser partes de cohetes usados para lanzar los sat\xE9lites,
+  - "[WORRY] [AUDIO:28]Con basura espacial nos referimos a viejos sat\xE9lites que
+    a\xFAn rondan por nuestro planeta sin haber ca\xEDdo, a pesar de cumplir su tiempo
+    de vida, tambi\xE9n pueden ser partes de cohetes usados para lanzar los sat\xE9lites,
     entre otras cosas."
-  - "[NORMAL] Para ese problema algunos sat\xE9lites traen propulsores "
+  - "[NORMAL] [AUDIO:29] Para ese problema algunos sat\xE9lites traen propulsores "
   - "[WORRY] bueno\u2026"
   - '[WORRY] esto depende'
   - '[NORMAL] algunos tienen propulsores y otros no'
   - "[HAPPY] pero los que creamos aqu\xED en el CEN s\xED los tienen"
-  - "[ACTUALLY] Ver\xE1s los microsat\xE9lites SNSat-1 y SNSat-2 cuentan con peque\xF1os
-    propulsores, que les permiten mantener su \xF3rbita, ajustar su trayectoria si
-    se desv\xEDan o realizar maniobras para esquivar basura espacial."
-  - '[HAPPY] En cuanto a los que vienen a futuro, tenemos planeado que tengan propulsores
-    completos'
+  - "[ACTUALLY] [AUDIO:30] Ver\xE1s los microsat\xE9lites SNSat-1 y SNSat-2 cuentan
+    con peque\xF1os propulsores, que les permiten mantener su \xF3rbita, ajustar
+    su trayectoria si se desv\xEDan o realizar maniobras para esquivar basura espacial."
+  - '[HAPPY] [AUDIO:31] En cuanto a los que vienen a futuro, tenemos planeado que
+    tengan propulsores completos'
   - "[NORMAL] dado a que los modelos SNSat-1 y SNSat-2 cuentan con peque\xF1os propulsores."
-  - "[NORMAL] Los sat\xE9lites no s\xF3lo tienen esto para esquivar basura espacial"
+  - "[NORMAL][AUDIO:32]  Los sat\xE9lites no s\xF3lo tienen esto para esquivar basura
+    espacial"
   - "[WORRY] tambi\xE9n para cuando se desv\xEDan de su trayectoria"
-  - '[ANGRY] Ahora'
+  - '[ANGRY][AUDIO:33]  Ahora'
   - "[HAPPY] en este caso en este entorno virtual lo simplificamos y \u201Cgamificamos\u201D,
     por as\xED decirlo"
   - "[NORMAL] solo debes indicar la direcci\xF3n aqu\xED, y luego darle al bot\xF3n
     y el sat\xE9lite flotar\xE1 a esa direcci\xF3n"
-  - "[EXCITED] \xA1Intentalo usar ahora!"
+  - "[EXCITED][AUDIO:34]  \xA1Intentalo usar ahora!"
   - "[WORRY] porque tendr\xE1s que ayudar al sat\xE9lite esquivar"
   - "[HAPPY][PAUSE] \xA1Ten cuidado!"
-  - "[HAPPY] Eso fue genial, \xBFno?"
+  - "[HAPPY] [AUDIO:35] Eso fue genial, \xBFno?"
   - '[WORRY] pero ya es hora de terminar esta actividad, como todo lo bueno tiene
     su fin'
-  - "[ACTUALLY] Ver\xE1s los sat\xE9lites fabricados aqu\xED tienen una duraci\xF3n
-    de 3 a 5 a\xF1os, obviamente no duran minutos como aqu\xED"
+  - "[ACTUALLY] [AUDIO:36] Ver\xE1s los sat\xE9lites fabricados aqu\xED tienen una
+    duraci\xF3n de 3 a 5 a\xF1os, obviamente no duran minutos como aqu\xED"
   - "[WORRY] Hay varias acciones que se pueden tomar para dar fin al servicio de
     un sat\xE9lite."
-  - '[ACTUALLY] A los que no tienen propulsores se les hace un reingreso natural
-    por gravedad para desintegrarse en el aire '
-  - "[NORMAL] Mientras los que tienen propulsores se aplica Desorbitaci\xF3n controlada
-    y pasivaci\xF3n"
+  - '[ACTUALLY] [AUDIO:37] A los que no tienen propulsores se les hace un reingreso
+    natural por gravedad para desintegrarse en el aire '
+  - "[NORMAL][AUDIO:38]  Mientras los que tienen propulsores se aplica Desorbitaci\xF3n
+    controlada y pasivaci\xF3n"
   - "[HAPPY] Pero d\xE9jame explicarte por parte"
-  - "[NORMAL] Primero la Desorbitaci\xF3n controlada es la maniobra dirigida para
-    sacar al sat\xE9lite de su \xF3rbita y hacer que caiga hacia la atm\xF3sfera
+  - "[NORMAL] [AUDIO:39]  Primero la Desorbitaci\xF3n controlada es la maniobra dirigida
+    para sacar al sat\xE9lite de su \xF3rbita y hacer que caiga hacia la atm\xF3sfera
     en el momento y lugar exactos que deciden los ingenieros en Tierra."
-  - "[WORRY] \xBFC\xF3mo se produce?"
+  - "[WORRY] [AUDIO:40] \xBFC\xF3mo se produce?"
   - "[HAPPY] bueno \r\n"
   - "[ACTUALLY] Antes de que se le acabe la \xFAltima reserva de combustible, el
     centro de control, le env\xEDa una orden para que gire y encienda sus propulsores
     apuntando en direcci\xF3n contraria a su avance. Ese empuj\xF3n act\xFAa como
     un freno."
-  - "[NORMAL] Ahora la Pasivaci\xF3n"
+  - "[NORMAL] [AUDIO:41]  Ahora la Pasivaci\xF3n"
   - "[ACTUALLY] es el proceso de \"desactivar y vaciar\" toda la energ\xEDa acumulada
     dentro del sat\xE9lite una vez que termina su misi\xF3n"
   - '[WORRY] para que no pueda explotar ni causar interferencias mientras cae.'
-  - "\r\n[WORRY] Esto se hace para evitar que ocurra lo mismo que con sat\xE9lites
-    viejos, que provocaron problemas debido a que se quedaron con esa energ\xEDa
-    o combustible acumulado y explotaron."
-  - "[WORRY] No te pongas triste, tu sat\xE9lite cumpli\xF3 su cometido"
+  - "\r\n[WORRY] [AUDIO:42]  Esto se hace para evitar que ocurra lo mismo que con
+    sat\xE9lites viejos, que provocaron problemas debido a que se quedaron con esa
+    energ\xEDa o combustible acumulado y explotaron."
+  - "[WORRY] [AUDIO:43]  No te pongas triste, tu sat\xE9lite cumpli\xF3 su cometido"
   - '[HAPPY] Bien hecho'
   - '[NORMAL] ahora, eso es todo, espero que hayas disfrutado de esta actividad.
     Fue divertido tenerte de visitante.'
-  - '[EXCITED] No olvides revisar el resto de cosas que tenemos en el CEN '
-  - "[HAPPY] Ya puedes quitarte las gafas, gracias por pasarte por esta actividad,\xA1Adi\xF3s!"
+  - '[EXCITED][AUDIO:44]  No olvides revisar el resto de cosas que tenemos en el
+    CEN '
+  - "[HAPPY][AUDIO:46]  Ya puedes quitarte las gafas, gracias por pasarte por esta
+    actividad,\xA1Adi\xF3s!"
   timeBtwnChars: 0.1
   timeBtwnPages: 1
   timeBtwnWords: 1
   maxCharsPerPage: 50
   voiceClips:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 3a2cf8b5eaa75144995000dbebec0cc6, type: 3}
+  - {fileID: 8300000, guid: 4c2d67d613618c841bc3c6d45e17ee03, type: 3}
+  - {fileID: 8300000, guid: 996f05d1dbe5dab4a85bc80c2cde55f4, type: 3}
+  - {fileID: 8300000, guid: 535c240e08155664898895480c5a5d9d, type: 3}
+  - {fileID: 8300000, guid: 007741a42e9bf964b9bde1497631d9ad, type: 3}
+  - {fileID: 8300000, guid: 409a7a80632a830459a97237106e967e, type: 3}
+  - {fileID: 8300000, guid: 486153d48e052fb44a4070096545d90f, type: 3}
+  - {fileID: 8300000, guid: a052bbed292b8a745b31083f6f3af78e, type: 3}
+  - {fileID: 8300000, guid: 31da3ca6d53bd25489207578fb0e64b8, type: 3}
+  - {fileID: 8300000, guid: 6ef4a90e393925a44ad1a739291b7178, type: 3}
+  - {fileID: 8300000, guid: f286ee5cf026a0c41963377961d60533, type: 3}
+  - {fileID: 8300000, guid: 6cd88dfbd1ff5d44da112b62780e92b8, type: 3}
+  - {fileID: 8300000, guid: eccb93065002e67459e796098001bcea, type: 3}
+  - {fileID: 8300000, guid: cba7e207ff8c47e45b18710425944612, type: 3}
+  - {fileID: 8300000, guid: d4b508c6c54b7f64fa6328c692c468b3, type: 3}
+  - {fileID: 8300000, guid: 8e89b30dc9714e648b62566ba3275fb1, type: 3}
+  - {fileID: 8300000, guid: 98aa18d629f586a45b9963710fe827d7, type: 3}
+  - {fileID: 8300000, guid: 6bf83826da794884ca6812bd6b25e6bf, type: 3}
+  - {fileID: 8300000, guid: 4ccb69b751f7615409ccec94efac4892, type: 3}
+  - {fileID: 8300000, guid: 105cb18ec9a438e4884e6da31f232175, type: 3}
+  - {fileID: 8300000, guid: da6f7a5a51eb19e4b99ecb60494695c3, type: 3}
+  - {fileID: 8300000, guid: b5fd0ea3a31bfa24d925f340626a2ab7, type: 3}
+  - {fileID: 8300000, guid: d8ef7a75ad376fe44a781b2dcae2f6f6, type: 3}
+  - {fileID: 8300000, guid: d6df00e9c35ba3143b3c43484bc61646, type: 3}
+  - {fileID: 8300000, guid: 196da1cdcb9463943989c4bcfcc351bc, type: 3}
+  - {fileID: 8300000, guid: 703cbc72bbb28d649a601a085e810f0c, type: 3}
+  - {fileID: 8300000, guid: 402a6804b9146094eafe8c4ae398e9ae, type: 3}
+  - {fileID: 8300000, guid: 9fcebf19a514dbd41a42fae7d56a8e7b, type: 3}
+  - {fileID: 8300000, guid: c031dccb3025f134992bc86cc2bfb516, type: 3}
+  - {fileID: 8300000, guid: bcbfbeac9ed37b740a7a918eca6bff3e, type: 3}
+  - {fileID: 8300000, guid: f798ba4b8ea00e04da9cff335ebfcb20, type: 3}
+  - {fileID: 8300000, guid: 895825a193cd5f24a869a465b750421f, type: 3}
+  - {fileID: 8300000, guid: ae8415bb04185204da42288c2cac5386, type: 3}
+  - {fileID: 8300000, guid: 0d7c46e532643c342bd190c474977269, type: 3}
+  - {fileID: 8300000, guid: abb951a065b40e2439c5ec7eec745775, type: 3}
+  - {fileID: 8300000, guid: fbb7c8a789d37ff469efc2ae3cbe2afc, type: 3}
+  - {fileID: 8300000, guid: 53e3436b2ff8165499dff75793a6535e, type: 3}
+  - {fileID: 8300000, guid: c0c6b04a908425c4a92076dd1bce59d0, type: 3}
+  - {fileID: 8300000, guid: 6927e247e56ee4d4fa31c95491dcc57a, type: 3}
+  - {fileID: 8300000, guid: b7edfa544d41cc246b60f266342e6fd4, type: 3}
+  - {fileID: 8300000, guid: d69379e5372a95f4290784f39b8e51b8, type: 3}
+  - {fileID: 8300000, guid: 7d381ff513a777246a446515ecd413de, type: 3}
+  - {fileID: 8300000, guid: acffc777c33582544b5e6a5b482ce51c, type: 3}
+  - {fileID: 8300000, guid: 603f88e46a818864b83677cc9da18742, type: 3}
+  - {fileID: 8300000, guid: 858d9326c8fd04c47a40b54873a25206, type: 3}
+  - {fileID: 8300000, guid: 820d8ed856bda5448b4431800fb870ca, type: 3}
+  - {fileID: 8300000, guid: 0e0abe9f54aab3f4f8fc1eca1fad1ffe, type: 3}
+  - {fileID: 8300000, guid: 8b36bae9e42ee624585da04404c92dff, type: 3}
   sincronizarVelocidadConAudio: 1
   pausaEnAudio: 0.35
   silenciarTecleoDuranteVoz: 0
+  midVideoPlayer: {fileID: 1629329463}
+  videoClips:
+  - {fileID: 32900000, guid: 49c1a39237e9303498c369d194df0a82, type: 3}
+  encenderYApagarObjetoVideoPlayer: 1
+  limpiarTextoDuranteVideo: 1
+  midVideoScreen: {fileID: 0}
   aiAnimator: {fileID: 930011872}
   emocionInicial: 0
   emocionEnAlerta: 4
@@ -10111,11 +10129,10 @@ MonoBehaviour:
   shroudRenderer: {fileID: 0}
   hudCanvasGroup: {fileID: 182475558}
   duracionFadeNegro: 2
-  tiempoMostrandoMensaje: 6
+  teclaReinicioOperador: 114
   nombreEscenaMenu: Menu
   esperaParaCerrarAlFinal: 3
-  tiempoLimiteGlobalSesion: 540
-  teclaReinicioOperador: 114
+  tiempoLimiteGlobalSesion: 1800
   faseActual: 0
 --- !u!1 &1100839987
 GameObject:
@@ -13220,6 +13237,47 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &1629329459 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5307505708519823359, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
+  m_PrefabInstance: {fileID: 399304931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!328 &1629329463
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629329459}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 0}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 0}
+  m_TargetTexture: {fileID: 0}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 3
+  m_AspectRatio: 2
+  m_DataSource: 0
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 2
+  m_TargetAudioSources:
+  - {fileID: 0}
+  m_DirectAudioVolumes:
+  - 1
+  m_Url: 
+  m_EnabledAudioTracks: 01
+  m_DirectAudioMutes: 00
+  m_ControlledAudioTrackCount: 1
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 0
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
 --- !u!1001 &1641751481
 PrefabInstance:
   m_ObjectHideFlags: 0

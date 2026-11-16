@@ -22,7 +22,7 @@ public class TextAnim : MonoBehaviour
     [Header("UI Text")]
     [SerializeField] private TextMeshProUGUI _textMeshPro;
     [TextArea(2, 4)]
-    [Tooltip("Pon [AUDIO:0] en el primer elemento del párrafo; el script calculará el tiempo de ese elemento y los siguientes automáticamente.")]
+    [Tooltip("Usa [PAUSE], [ALERT], emociones, [AUDIO:0] o [VIDEO:0] (pausa el texto hasta que termine el video).")]
     [SerializeField] private string[] stringArray;
 
     [Header("Tiempos Manuales (Cuando NO hay voz sonando)")]
@@ -33,15 +33,27 @@ public class TextAnim : MonoBehaviour
     [Header("Límite de Caracteres por Panel")]
     [SerializeField] private int maxCharsPerPage = 42;
 
-    [Header("Audios y Sincronización Automática")]
+    [Header("Audios y Sincronización Automática ([AUDIO:X])")]
     [Tooltip("Arrastra aquí tus audios. Llámalos con [AUDIO:0], [AUDIO:1], etc.")]
     [SerializeField] private AudioClip[] voiceClips;
-    [Tooltip("Calcula automáticamente la velocidad de las letras para que los elementos calzen exacto con la duración del audio.")]
+    [Tooltip("Calcula automáticamente la velocidad de las letras para calzar con la duración del audio.")]
     [SerializeField] private bool sincronizarVelocidadConAudio = true;
-    [Tooltip("Pausa breve (en segundos) entre paneles de 42 letras y entre elementos mientras el locutor sigue hablando.")]
+    [Tooltip("Pausa breve (en segundos) entre paneles de 42 letras y entre elementos mientras dura el audio.")]
     [SerializeField] private float pausaEnAudio = 0.35f;
     [Tooltip("Opcional: Silencia el bip de máquina de escribir mientras suena la voz.")]
     [SerializeField] private bool silenciarTecleoDuranteVoz = false;
+
+    [Header("VideoPlayer Intermedio ([VIDEO:X])")]
+    [Tooltip("Arrastra aquí el VideoPlayer que reproducirá el video mientras el texto se pausa.")]
+    [SerializeField] private VideoPlayer midVideoPlayer;
+    [Tooltip("Arrastra aquí tus clips de video para llamarlos con [VIDEO:0], [VIDEO:1], etc.")]
+    [SerializeField] private VideoClip[] videoClips;
+    [Tooltip("Si está activo, el GameObject del VideoPlayer se enciende al iniciar el video y se apaga al terminar.")]
+    [SerializeField] private bool encenderYApagarObjetoVideoPlayer = true;
+    [Tooltip("Si está activo, borra las letras del cuadro de diálogo mientras el video se está reproduciendo.")]
+    [SerializeField] private bool limpiarTextoDuranteVideo = true;
+    [Tooltip("Opcional: Si la pantalla donde se ve el video es otro objeto distinto al del VideoPlayer, arrástrala aquí.")]
+    [SerializeField] private GameObject midVideoScreen;
 
     [Header("Animator de la IA (Control Directo por Nombre)")]
     [SerializeField] private Animator aiAnimator;
@@ -65,7 +77,7 @@ public class TextAnim : MonoBehaviour
     [Range(1, 4)]
     [SerializeField] private int playEveryNCharacters = 1;
 
-    [Header("Video / Espera Inicial")]
+    [Header("Video / Espera Inicial (Intro)")]
     [SerializeField] private VideoPlayer introVideoPlayer;
     [SerializeField] private float initialDelaySeconds = 0f;
     [SerializeField] private bool waitBeforeStarting = true;
@@ -75,8 +87,8 @@ public class TextAnim : MonoBehaviour
     private bool isTextRunning = false;
     private bool isCurrentlyTyping = false;
     private bool isPausedWaitingForAction = false;
+    private bool isMidVideoPlaying = false;
 
-    // Variables de velocidad dinámica auto-calculada
     private bool usingAutoAudioTiming = false;
     private float activeCharDelay = 0.04f;
     private float activePageDelay = 1.8f;
@@ -140,12 +152,29 @@ public class TextAnim : MonoBehaviour
     {
         if (_textMeshPro != null) _textMeshPro.text = "";
 
-        PlayTargetAnimation(false);
-
         if (introVideoPlayer != null)
         {
-            introVideoPlayer.loopPointReached += OnVideoFinished;
+            introVideoPlayer.loopPointReached += OnIntroVideoFinished;
         }
+
+        if (midVideoPlayer != null)
+        {
+            midVideoPlayer.playOnAwake = false;
+            midVideoPlayer.isLooping = false;
+            midVideoPlayer.loopPointReached += OnMidVideoFinished;
+
+            if (encenderYApagarObjetoVideoPlayer && midVideoPlayer.gameObject != this.gameObject)
+            {
+                midVideoPlayer.gameObject.SetActive(false);
+            }
+        }
+
+        if (midVideoScreen != null && encenderYApagarObjetoVideoPlayer)
+        {
+            midVideoScreen.SetActive(false);
+        }
+
+        PlayTargetAnimation(false);
 
         if (waitBeforeStarting)
         {
@@ -164,8 +193,9 @@ public class TextAnim : MonoBehaviour
     {
         if (aiAnimator == null) return;
 
+        // Mientras corre el video intermedio, la IA permanece en Idle (sin hablar)
         bool isVoicePlaying = (voiceAudioSource != null && voiceAudioSource.isPlaying);
-        bool isSpeaking = isCurrentlyTyping || isVoicePlaying;
+        bool isSpeaking = !isMidVideoPlaying && (isCurrentlyTyping || isVoicePlaying);
 
         PlayTargetAnimation(isSpeaking);
     }
@@ -182,7 +212,12 @@ public class TextAnim : MonoBehaviour
     {
         if (introVideoPlayer != null)
         {
-            introVideoPlayer.loopPointReached -= OnVideoFinished;
+            introVideoPlayer.loopPointReached -= OnIntroVideoFinished;
+        }
+
+        if (midVideoPlayer != null)
+        {
+            midVideoPlayer.loopPointReached -= OnMidVideoFinished;
         }
     }
 
@@ -241,9 +276,14 @@ public class TextAnim : MonoBehaviour
         }
     }
 
-    private void OnVideoFinished(VideoPlayer source)
+    private void OnIntroVideoFinished(VideoPlayer source)
     {
         StartTextAnimation();
+    }
+
+    private void OnMidVideoFinished(VideoPlayer source)
+    {
+        isMidVideoPlaying = false;
     }
 
     private IEnumerator WaitDelayRoutine()
@@ -284,18 +324,11 @@ public class TextAnim : MonoBehaviour
     private IEnumerator AnimateSentencePages(string fullSentence)
     {
         bool pauseAfterThisSentence = false;
+        int videoToPlayBeforeText = -1;
+        int videoToPlayAfterText = -1;
 
         if (!string.IsNullOrEmpty(fullSentence))
         {
-            // Si este elemento inicia un nuevo [AUDIO:X] y todavía quedaba un resto del audio anterior, espera a que termine
-            if (fullSentence.Contains("[AUDIO:"))
-            {
-                while (voiceAudioSource != null && voiceAudioSource.isPlaying)
-                {
-                    yield return null;
-                }
-            }
-
             if (fullSentence.Contains("[PAUSE]"))
             {
                 pauseAfterThisSentence = true;
@@ -312,7 +345,44 @@ public class TextAnim : MonoBehaviour
                 fullSentence = fullSentence.Replace("[ALERT]", "").TrimStart();
             }
 
-            // Detectar etiqueta [AUDIO:X], reproducir el clip y calcular tiempos de todo el bloque
+            // Revisar si hay una etiqueta [VIDEO:X] y si está puesta antes o después del texto de este elemento
+            if (fullSentence.Contains("[VIDEO:"))
+            {
+                int videoTagIndex = fullSentence.IndexOf("[VIDEO:");
+                int closingBracket = fullSentence.IndexOf("]", videoTagIndex);
+
+                if (closingBracket != -1)
+                {
+                    string numberStr = fullSentence.Substring(videoTagIndex + 7, closingBracket - (videoTagIndex + 7)).Trim();
+                    string textBeforeTag = LimpiarTodasLasEtiquetas(fullSentence.Substring(0, videoTagIndex));
+
+                    if (int.TryParse(numberStr, out int parsedVideoIndex))
+                    {
+                        if (string.IsNullOrEmpty(textBeforeTag))
+                            videoToPlayBeforeText = parsedVideoIndex;
+                        else
+                            videoToPlayAfterText = parsedVideoIndex;
+                    }
+
+                    fullSentence = fullSentence.Remove(videoTagIndex, (closingBracket - videoTagIndex) + 1).TrimStart();
+                }
+            }
+
+            // 1. Si el [VIDEO:X] está al inicio (o es el único contenido del elemento), pausa el diálogo y reproduce el video primero
+            if (videoToPlayBeforeText != -1)
+            {
+                yield return StartCoroutine(ReproducirYEsperarVideoRoutine(videoToPlayBeforeText));
+            }
+
+            // 2. Si este elemento inicia un nuevo [AUDIO:X] y todavía sonaba el anterior, espera a que termine
+            if (fullSentence.Contains("[AUDIO:"))
+            {
+                while (voiceAudioSource != null && voiceAudioSource.isPlaying)
+                {
+                    yield return null;
+                }
+            }
+
             while (fullSentence.Contains("[AUDIO:"))
             {
                 int audioTagIndex = fullSentence.IndexOf("[AUDIO:");
@@ -323,10 +393,10 @@ public class TextAnim : MonoBehaviour
                     string numberStr = fullSentence.Substring(audioTagIndex + 7, closingBracket - (audioTagIndex + 7)).Trim();
                     if (int.TryParse(numberStr, out int clipIndex))
                     {
-                        AudioClip clip = PlayVoiceClip(clipIndex);
-                        if (clip != null && sincronizarVelocidadConAudio)
+                        AudioClip aClip = PlayVoiceClip(clipIndex);
+                        if (aClip != null && sincronizarVelocidadConAudio)
                         {
-                            CalcularTiemposParaBloqueDeAudio(currentTextIndex, clip.length);
+                            CalcularTiemposParaBloqueDeAudio(currentTextIndex, aClip.length);
                         }
                     }
                     fullSentence = fullSentence.Remove(audioTagIndex, (closingBracket - audioTagIndex) + 1).TrimStart();
@@ -340,7 +410,6 @@ public class TextAnim : MonoBehaviour
             fullSentence = ParseEmotionTags(fullSentence);
         }
 
-        // Si en este momento no hay ningún audio sonando, usa los tiempos manuales normales
         if (voiceAudioSource == null || !voiceAudioSource.isPlaying)
         {
             usingAutoAudioTiming = false;
@@ -397,6 +466,12 @@ public class TextAnim : MonoBehaviour
             }
         }
 
+        // 3. Si el [VIDEO:X] estaba al final de la frase, espera la voz actual y reproduce el video antes de avanzar
+        if (videoToPlayAfterText != -1)
+        {
+            yield return StartCoroutine(ReproducirYEsperarVideoRoutine(videoToPlayAfterText));
+        }
+
         currentTextIndex++;
 
         if (pauseAfterThisSentence)
@@ -414,6 +489,13 @@ public class TextAnim : MonoBehaviour
 
         if (currentTextIndex < stringArray.Length)
         {
+            // Si el elemento solo era un [VIDEO:0] sin texto, pasa de inmediato a hablar en el siguiente elemento
+            if (pages.Count == 0 && (videoToPlayBeforeText != -1 || videoToPlayAfterText != -1))
+            {
+                DisplayNextSentence();
+                yield break;
+            }
+
             float elementDelay = (usingAutoAudioTiming && voiceAudioSource != null && voiceAudioSource.isPlaying)
                 ? activeElementDelay
                 : timeBtwnWords;
@@ -434,8 +516,93 @@ public class TextAnim : MonoBehaviour
     }
 
     /// <summary>
-    /// Escanea desde startIndex todos los elementos que abarca este audio y calcula la velocidad exacta por letra.
+    /// Pausa el diálogo, espera si quedaba una voz sonando, reproduce el video hasta el final y apaga el VideoPlayer.
     /// </summary>
+    private IEnumerator ReproducirYEsperarVideoRoutine(int index)
+    {
+        isCurrentlyTyping = false;
+
+        // Esperar a que termine de hablar cualquier audio del párrafo previo antes de lanzar el video
+        while (voiceAudioSource != null && voiceAudioSource.isPlaying)
+        {
+            yield return null;
+        }
+
+        usingAutoAudioTiming = false;
+
+        if (midVideoPlayer == null)
+        {
+            Debug.LogError("[TextAnim] ¡Usaste [VIDEO:X] pero no asignaste el 'Mid Video Player' en el Inspector!");
+            yield break;
+        }
+
+        VideoClip selectedClip = null;
+        if (videoClips != null && index >= 0 && index < videoClips.Length && videoClips[index] != null)
+        {
+            selectedClip = videoClips[index];
+        }
+        else if (midVideoPlayer.clip != null)
+        {
+            selectedClip = midVideoPlayer.clip;
+        }
+
+        if (selectedClip == null)
+        {
+            Debug.LogWarning($"[TextAnim] No se encontró un VideoClip en la casilla {index} de Video Clips ni en el VideoPlayer.");
+            yield break;
+        }
+
+        if (limpiarTextoDuranteVideo && _textMeshPro != null)
+        {
+            _textMeshPro.text = "";
+        }
+
+        if (midVideoScreen != null)
+        {
+            midVideoScreen.SetActive(true);
+        }
+
+        if (!midVideoPlayer.gameObject.activeSelf)
+        {
+            midVideoPlayer.gameObject.SetActive(true);
+        }
+
+        midVideoPlayer.enabled = true;
+        midVideoPlayer.Stop();
+        midVideoPlayer.isLooping = false;
+        midVideoPlayer.clip = selectedClip;
+
+        isMidVideoPlaying = true;
+        midVideoPlayer.Play();
+
+        Debug.Log($"[TextAnim] Texto en pausa. Reproduciendo video '{selectedClip.name}' ({selectedClip.length:F1}s)...");
+
+        // Esperar un breve margen para que el VideoPlayer arranque y luego esperar hasta que termine el clip
+        float safetyTimer = 0f;
+        float maxWaitTime = (float)selectedClip.length + 2.0f;
+
+        while (isMidVideoPlaying && safetyTimer < maxWaitTime)
+        {
+            safetyTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        isMidVideoPlaying = false;
+        midVideoPlayer.Stop();
+
+        if (encenderYApagarObjetoVideoPlayer && midVideoPlayer.gameObject != this.gameObject)
+        {
+            midVideoPlayer.gameObject.SetActive(false);
+        }
+
+        if (encenderYApagarObjetoVideoPlayer && midVideoScreen != null)
+        {
+            midVideoScreen.SetActive(false);
+        }
+
+        Debug.Log("[TextAnim] Video finalizado. Reanudando diálogo.");
+    }
+
     private void CalcularTiemposParaBloqueDeAudio(int startIndex, float clipDuration)
     {
         int totalChars = 0;
@@ -446,8 +613,8 @@ public class TextAnim : MonoBehaviour
         {
             string raw = stringArray[i] ?? "";
 
-            // Si un elemento posterior tiene su propio [AUDIO:X], el bloque actual termina justo antes
-            if (i > startIndex && raw.Contains("[AUDIO:"))
+            // Si un elemento siguiente tiene otro [AUDIO:X] o un [VIDEO:X], el párrafo hablado actual termina antes
+            if (i > startIndex && (raw.Contains("[AUDIO:") || raw.Contains("[VIDEO:")))
             {
                 break;
             }
@@ -468,17 +635,22 @@ public class TextAnim : MonoBehaviour
 
             elementsInBlock++;
 
-            // Si este elemento tiene [PAUSE], el párrafo hablado termina aquí
-            if (endsWithPause)
+            // Si este mismo elemento tiene un [VIDEO:X] al final o un [PAUSE], el audio no sigue en el próximo elemento
+            if (endsWithPause || raw.Contains("[VIDEO:"))
             {
                 break;
             }
         }
 
+        if (totalChars == 0)
+        {
+            usingAutoAudioTiming = false;
+            return;
+        }
+
         int totalElementTransitions = Mathf.Max(0, elementsInBlock - 1);
         int totalPausesCount = totalPageTransitions + totalElementTransitions;
 
-        // Calcula cuánto tiempo ocuparán las breves pausas entre paneles/elementos (máximo el 30% del audio)
         float pauseTimeTotal = totalPausesCount * pausaEnAudio;
         float maxAllowedPauseTime = clipDuration * 0.30f;
 
@@ -494,12 +666,9 @@ public class TextAnim : MonoBehaviour
             activeElementDelay = pausaEnAudio;
         }
 
-        // El tiempo restante del audio se reparte exactamente entre todas las letras del bloque
         float availableTypingTime = Mathf.Max(0.5f, clipDuration - pauseTimeTotal);
-        activeCharDelay = (totalChars > 0) ? (availableTypingTime / totalChars) : timeBtwnChars;
+        activeCharDelay = availableTypingTime / totalChars;
         usingAutoAudioTiming = true;
-
-        Debug.Log($"[TextAnim Auto-Sync] Audio ({clipDuration:F1}s) repartido en {elementsInBlock} elementos y {totalChars} letras -> {activeCharDelay:F3}s por letra.");
     }
 
     private string LimpiarTodasLasEtiquetas(string text)
@@ -513,6 +682,16 @@ public class TextAnim : MonoBehaviour
         while (text.Contains("[AUDIO:"))
         {
             int start = text.IndexOf("[AUDIO:");
+            int end = text.IndexOf("]", start);
+            if (end != -1)
+                text = text.Remove(start, (end - start) + 1);
+            else
+                break;
+        }
+
+        while (text.Contains("[VIDEO:"))
+        {
+            int start = text.IndexOf("[VIDEO:");
             int end = text.IndexOf("]", start);
             if (end != -1)
                 text = text.Remove(start, (end - start) + 1);

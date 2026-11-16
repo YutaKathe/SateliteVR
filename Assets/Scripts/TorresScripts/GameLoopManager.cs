@@ -34,17 +34,16 @@ public class GameLoopManager : MonoBehaviour
     [SerializeField] private CanvasGroup hudCanvasGroup;
     [Tooltip("Duración en segundos del fundido a negro.")]
     [SerializeField] private float duracionFadeNegro = 2.0f;
-    [Tooltip("Segundos que el mensaje permanece en pantalla para que el jugador se quite el visor antes de ir al menú.")]
-    [SerializeField] private float tiempoMostrandoMensaje = 6.0f;
 
-    [Header("Retorno al Menú y Modo Quiosco")]
+    [Header("Reinicio por Operador y Modo Quiosco")]
+    [Tooltip("Tecla que debe presionar el operador al final de la sesión (o en cualquier momento) para reiniciar todo.")]
+    [SerializeField] private KeyCode teclaReinicioOperador = KeyCode.R;
     [Tooltip("Escribe el nombre exacto de tu escena de Menú. Si lo dejas vacío, recargará la escena actual.")]
     [SerializeField] private string nombreEscenaMenu = "Menu";
     [Tooltip("Segundos de espera tras la última frase de despedida antes de iniciar el fundido a negro.")]
     [SerializeField] private float esperaParaCerrarAlFinal = 3f;
-    [Tooltip("Límite duro de toda la sesión (540s = 9 min). Si se alcanza, muestra el panel y manda al menú.")]
+    [Tooltip("Límite duro de toda la sesión (540s = 9 min). Si se alcanza, muestra el panel final y espera la tecla R.")]
     [SerializeField] private float tiempoLimiteGlobalSesion = 540f;
-    [SerializeField] private KeyCode teclaReinicioOperador = KeyCode.R;
 
     [Header("Estado Actual (Solo Lectura)")]
     [SerializeField] private FaseJuego faseActual = FaseJuego.IntroYBienvenida;
@@ -54,6 +53,13 @@ public class GameLoopManager : MonoBehaviour
     private float timerGlobal = 0f;
     private bool transicionAlertaEnCurso = false;
     private bool cerrandoSesion = false;
+    private float volumenInicial = 1f;
+
+    void Awake()
+    {
+        volumenInicial = AudioListener.volume > 0.01f ? AudioListener.volume : 1f;
+        AudioListener.volume = volumenInicial;
+    }
 
     void Start()
     {
@@ -91,11 +97,18 @@ public class GameLoopManager : MonoBehaviour
 
     void Update()
     {
+        // Si el operador presiona R en cualquier momento (durante la partida o en el cartel final), reinicia todo
+        if (Input.GetKeyDown(teclaReinicioOperador))
+        {
+            ReiniciarTodo();
+            return;
+        }
+
         if (cerrandoSesion) return;
 
-        // 1. Control de tiempo global de seguridad y tecla de operador
+        // 1. Control de tiempo global de seguridad (9 minutos): muestra el panel de sacarse las gafas y espera la tecla R
         timerGlobal += Time.deltaTime;
-        if ((tiempoLimiteGlobalSesion > 0f && timerGlobal >= tiempoLimiteGlobalSesion) || Input.GetKeyDown(teclaReinicioOperador))
+        if (tiempoLimiteGlobalSesion > 0f && timerGlobal >= tiempoLimiteGlobalSesion)
         {
             IniciarSecuenciaSalidaAlMenu(0f);
             return;
@@ -185,10 +198,10 @@ public class GameLoopManager : MonoBehaviour
     {
         if (cerrandoSesion) return;
         cerrandoSesion = true;
-        StartCoroutine(SecuenciaFadeYMenu(esperaInicial));
+        StartCoroutine(SecuenciaFadeYEsperaOperador(esperaInicial));
     }
 
-    private IEnumerator SecuenciaFadeYMenu(float delayInicial)
+    private IEnumerator SecuenciaFadeYEsperaOperador(float delayInicial)
     {
         if (delayInicial > 0f)
         {
@@ -251,23 +264,23 @@ public class GameLoopManager : MonoBehaviour
             panelSacarseGafas.alpha = 1f;
         }
 
-        // 2. Mantener el mensaje en pantalla para que el usuario se saque las gafas tranquilo
-        yield return new WaitForSeconds(tiempoMostrandoMensaje);
+        AudioListener.volume = 0f;
 
-        // 3. Restaurar el volumen maestro y cargar la escena del Menú
-        AudioListener.volume = startVolume;
-        CargarEscenaMenu();
+        // 2. Queda fijo en la pantalla negra hasta que el operador presione la tecla R (controlada en Update)
+        Debug.Log($"[CICLO] Fin de la sesión. Esperando a que el operador presione '{teclaReinicioOperador}' para reiniciar.");
     }
 
-    public void CargarEscenaMenu()
+    public void ReiniciarTodo()
     {
+        StopAllCoroutines();
+        AudioListener.volume = volumenInicial;
+
         if (!string.IsNullOrEmpty(nombreEscenaMenu) && Application.CanStreamedLevelBeLoaded(nombreEscenaMenu))
         {
             SceneManager.LoadScene(nombreEscenaMenu);
         }
         else
         {
-            Debug.LogWarning($"[CICLO] No se encontró la escena '{nombreEscenaMenu}' en Build Settings. Recargando escena actual.");
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }

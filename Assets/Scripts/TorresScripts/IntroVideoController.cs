@@ -22,11 +22,34 @@ public class IntroVideoController : MonoBehaviour
     [Header("Locomoción del Jugador")]
     public Behaviour[] locomotionComponents;
 
-    [Header("Control de Operador")]
-    [SerializeField] private KeyCode skipVideoKey = KeyCode.Space;
+    [Header("Control de Operador (Barra Espaciadora)")]
+    [Tooltip("Si está activo, al cargar o reiniciar la escena espera a que el operador presione Espacio para iniciar el video.")]
+    [SerializeField] private bool esperarEspacioParaIniciar = true;
+    [Tooltip("Si está activo, presionar Espacio por segunda vez mientras corre el video permite saltar la intro.")]
+    [SerializeField] private bool permitirSaltarVideoConEspacio = true;
+    [SerializeField] private KeyCode operatorKey = KeyCode.Space;
+
+    [Header("Referencias IA (Auto-detectadas al saltar)")]
+    [SerializeField] private IAFollower iaFollower;
+    [SerializeField] private TextAnim textAnim;
 
     private Material fadeMaterial;
+    private bool videoStarted = false;
     private bool transitionStarted = false;
+
+    private void Awake()
+    {
+        // Detener el video antes de que arranque por Play On Awake si debe esperar al operador
+        if (videoPlayer != null && esperarEspacioParaIniciar)
+        {
+            videoPlayer.playOnAwake = false;
+            videoPlayer.Stop();
+            videoPlayer.Prepare();
+        }
+
+        if (iaFollower == null) iaFollower = FindFirstObjectByType<IAFollower>();
+        if (textAnim == null) textAnim = FindFirstObjectByType<TextAnim>();
+    }
 
     private void Start()
     {
@@ -39,27 +62,47 @@ public class IntroVideoController : MonoBehaviour
             {
                 transitionAudioSource = gameObject.AddComponent<AudioSource>();
                 transitionAudioSource.playOnAwake = false;
-                transitionAudioSource.spatialBlend = 0f; // 2D para que se escuche envolvente en el visor
+                transitionAudioSource.spatialBlend = 0f; // 2D envolvente en el visor
             }
         }
 
         if (shroudRenderer != null)
         {
             fadeMaterial = shroudRenderer.material;
+            SetShroudAlpha(1.0f);
         }
 
         if (videoPlayer != null)
         {
             videoPlayer.loopPointReached += OnVideoFinished;
+
+            if (!esperarEspacioParaIniciar)
+            {
+                IniciarVideoIntro();
+            }
+            else
+            {
+                Debug.Log($"[INTRO] Escena lista. Esperando a que el operador presione '{operatorKey}' para iniciar el video.");
+            }
         }
     }
 
     private void Update()
     {
-        // Permite al operador saltar la intro con Barra Espaciadora
-        if (!transitionStarted && Input.GetKeyDown(skipVideoKey))
+        if (transitionStarted) return;
+
+        if (Input.GetKeyDown(operatorKey))
         {
-            OnVideoFinished(videoPlayer);
+            // Primera pulsación de Espacio: arranca el video de introducción
+            if (!videoStarted)
+            {
+                IniciarVideoIntro();
+            }
+            // Segunda pulsación de Espacio (mientras corre el video): salta la intro
+            else if (permitirSaltarVideoConEspacio)
+            {
+                OnVideoFinished(videoPlayer);
+            }
         }
     }
 
@@ -68,6 +111,23 @@ public class IntroVideoController : MonoBehaviour
         if (videoPlayer != null)
         {
             videoPlayer.loopPointReached -= OnVideoFinished;
+        }
+    }
+
+    public void IniciarVideoIntro()
+    {
+        if (videoStarted) return;
+        videoStarted = true;
+
+        if (videoPlayer != null)
+        {
+            videoPlayer.gameObject.SetActive(true);
+            videoPlayer.Play();
+            Debug.Log("[INTRO] Video de introducción iniciado por el operador.");
+        }
+        else
+        {
+            OnVideoFinished(null);
         }
     }
 
@@ -83,6 +143,11 @@ public class IntroVideoController : MonoBehaviour
         }
 
         TeleportPlayer();
+
+        // Garantiza que el HUD y el diálogo arranquen incluso si el operador saltó el video manualmente
+        if (iaFollower != null) iaFollower.StartFollowing();
+        if (textAnim != null) textAnim.StartTextAnimation();
+
         StartCoroutine(FadeOutAndCleanup());
     }
 
@@ -117,6 +182,18 @@ public class IntroVideoController : MonoBehaviour
         }
 
         FinalizeTransition();
+    }
+
+    private void SetShroudAlpha(float alpha)
+    {
+        if (fadeMaterial == null) return;
+
+        int colorPropId = fadeMaterial.HasProperty("_BaseColor")
+            ? Shader.PropertyToID("_BaseColor")
+            : Shader.PropertyToID("_Color");
+
+        Color c = fadeMaterial.GetColor(colorPropId);
+        fadeMaterial.SetColor(colorPropId, new Color(c.r, c.g, c.b, alpha));
     }
 
     public void TeleportPlayer()
