@@ -2,7 +2,7 @@
 - Project name: SateliteVR
 - Unity version: Unity 6000.0.73f1
 - Active game object:
-  - Name: --MANAGERS--
+  - Name: NewIA
   - Tag: Untagged
-  - Layer: Default
+  - Layer: UI
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
