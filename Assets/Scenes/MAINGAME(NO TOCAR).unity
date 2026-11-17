@@ -9890,9 +9890,9 @@ MonoBehaviour:
   - "[ACTUALLY] ver\xE1s, te ense\xF1ar\xE9 lo que hacen los sat\xE9lites creados
     aqu\xED en el CEN "
   - '[EXCITED][AUDIO:5]  Bien, probemos el entorno'
-  - "[NORMAL] \xE9ste ser\xE1 un peque\xF1o tutorial express, ahora intenta moverte
-    con el an\xE1logo derecho. Con cuidado que puede llegar a ser mareante."
-  - "[NORMAL][AUDIO:6]  \xA1Perfecto!, ahora prueba presionar los botones"
+  - "[NORMAL][WAIT_MOVE] \xE9ste ser\xE1 un peque\xF1o tutorial express, ahora intenta
+    moverte con el an\xE1logo derecho. Con cuidado que puede llegar a ser mareante."
+  - "[NORMAL][AUDIO:6][WAIT_BUTTON]  \xA1Perfecto!, ahora prueba presionar los botones"
   - '[HAPPY] [AUDIO:48] Bien hecho'
   - "[NORMAL] ahora agarre el globo terr\xE1queo aqu\xED presente, giral\xF3"
   - "[HAPPY] [AUDIO:7] S\xF3lo esas cosas necesitaremos para esta actividad"
@@ -10036,6 +10036,11 @@ MonoBehaviour:
   timeBtwnPages: 1
   timeBtwnWords: 1
   maxCharsPerPage: 50
+  playerTransform: {fileID: 0}
+  distanciaMinimaMovimiento: 0.25
+  detectarJoystickEnWaitMove: 1
+  tiempoMaximoEsperaTutorial: 0
+  teclaDebugSaltarEspera: 9
   voiceClips:
   - {fileID: 8300000, guid: 3a2cf8b5eaa75144995000dbebec0cc6, type: 3}
   - {fileID: 8300000, guid: 4c2d67d613618c841bc3c6d45e17ee03, type: 3}
@@ -10128,9 +10133,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textAnim: {fileID: 1066171394}
   detectorZone: {fileID: 1051039172}
+  terminalStateManager: {fileID: 0}
   puntosParaActivarAlerta: 3
   tiempoMaximoExploracion: 15
   esperaTrasUltimoPunto: 4
+  tiempoMaximoMinijuego: 90
   panelSacarseGafas: {fileID: 182475558}
   shroudRenderer: {fileID: 0}
   hudCanvasGroup: {fileID: 182475558}

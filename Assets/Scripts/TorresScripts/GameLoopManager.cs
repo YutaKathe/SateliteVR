@@ -16,6 +16,8 @@ public class GameLoopManager : MonoBehaviour
     [Header("Referencias Principales")]
     [SerializeField] private TextAnim textAnim;
     [SerializeField] private DetectorZone detectorZone;
+    [Tooltip("Opcional: Si lo dejas vacío, lo busca automáticamente en la escena.")]
+    [SerializeField] private TerminalStateManager terminalStateManager;
 
     [Header("Configuración Fase Exploración (Planeta)")]
     [Tooltip("Cuántos puntos de interés debe ver el jugador para pasar a la alerta.")]
@@ -24,6 +26,10 @@ public class GameLoopManager : MonoBehaviour
     [SerializeField] private float tiempoMaximoExploracion = 90f;
     [Tooltip("Tiempo de lectura del último punto antes de que salte la alerta.")]
     [SerializeField] private float esperaTrasUltimoPunto = 4f;
+
+    [Header("Configuración Fase Minijuego (Satélite)")]
+    [Tooltip("Tiempo máximo en segundos para resolver la consola antes de autocompletarla.")]
+    [SerializeField] private float tiempoMaximoMinijuego = 60f;
 
     [Header("Panel Sacarse las Gafas y Fundido a Negro")]
     [Tooltip("Arrastra aquí el CanvasGroup del panel negro con el texto de sacarse las gafas (hijo de la cámara VR).")]
@@ -50,7 +56,9 @@ public class GameLoopManager : MonoBehaviour
 
     private int puntosVistos = 0;
     private float timerExploracion = 0f;
+    private float timerMinijuego = 0f;
     private float timerGlobal = 0f;
+    private bool esperandoResolucionMinijuego = false;
     private bool transicionAlertaEnCurso = false;
     private bool cerrandoSesion = false;
     private float volumenInicial = 1f;
@@ -59,11 +67,15 @@ public class GameLoopManager : MonoBehaviour
     {
         volumenInicial = AudioListener.volume > 0.01f ? AudioListener.volume : 1f;
         AudioListener.volume = volumenInicial;
+
+        if (terminalStateManager == null)
+        {
+            terminalStateManager = FindFirstObjectByType<TerminalStateManager>();
+        }
     }
 
     void Start()
     {
-        // Asegura que el panel negro de sacarse las gafas inicie completamente invisible y apagado
         if (panelSacarseGafas != null)
         {
             panelSacarseGafas.alpha = 0f;
@@ -97,7 +109,6 @@ public class GameLoopManager : MonoBehaviour
 
     void Update()
     {
-        // Si el operador presiona R en cualquier momento (durante la partida o en el cartel final), reinicia todo
         if (Input.GetKeyDown(teclaReinicioOperador))
         {
             ReiniciarTodo();
@@ -106,7 +117,7 @@ public class GameLoopManager : MonoBehaviour
 
         if (cerrandoSesion) return;
 
-        // 1. Control de tiempo global de seguridad (9 minutos): muestra el panel de sacarse las gafas y espera la tecla R
+        // 1. Control de tiempo global de seguridad (9 minutos)
         timerGlobal += Time.deltaTime;
         if (tiempoLimiteGlobalSesion > 0f && timerGlobal >= tiempoLimiteGlobalSesion)
         {
@@ -123,6 +134,17 @@ public class GameLoopManager : MonoBehaviour
                 AvanzarAFaseEmergencia();
             }
         }
+
+        // 3. Temporizador de respaldo durante el minijuego del satélite
+        if (faseActual == FaseJuego.EmergenciaSatelite && esperandoResolucionMinijuego && tiempoMaximoMinijuego > 0f)
+        {
+            timerMinijuego += Time.deltaTime;
+            if (timerMinijuego >= tiempoMaximoMinijuego)
+            {
+                Debug.Log("[CICLO] Tiempo máximo del minijuego alcanzado. Autocompletando fase.");
+                ForzarResolucionMinijuegoPorTiempo();
+            }
+        }
     }
 
     private void AlPausarseDialogo()
@@ -135,6 +157,8 @@ public class GameLoopManager : MonoBehaviour
         }
         else if (faseActual == FaseJuego.EmergenciaSatelite)
         {
+            timerMinijuego = 0f;
+            esperandoResolucionMinijuego = true;
             Debug.Log("[CICLO] Esperando a que el jugador resuelva el minijuego del satélite.");
         }
     }
@@ -164,6 +188,7 @@ public class GameLoopManager : MonoBehaviour
         if (faseActual != FaseJuego.ExplorandoPlaneta) return;
 
         faseActual = FaseJuego.EmergenciaSatelite;
+        esperandoResolucionMinijuego = false;
         Debug.Log("[CICLO] Iniciando Fase de Emergencia.");
 
         if (textAnim != null)
@@ -172,11 +197,22 @@ public class GameLoopManager : MonoBehaviour
         }
     }
 
+    private void ForzarResolucionMinijuegoPorTiempo()
+    {
+        if (terminalStateManager != null)
+        {
+            terminalStateManager.OnMinigameResolved();
+        }
+
+        NotificarMinijuegoCompletado();
+    }
+
     // Conecta este método al evento OnCollision de tu CanvasCollisionDetector
     public void NotificarMinijuegoCompletado()
     {
         if (faseActual == FaseJuego.DespedidaFinal || faseActual == FaseJuego.Terminado) return;
 
+        esperandoResolucionMinijuego = false;
         faseActual = FaseJuego.DespedidaFinal;
         Debug.Log("[CICLO] Minijuego superado. Reproduciendo despedida final.");
 
@@ -208,7 +244,6 @@ public class GameLoopManager : MonoBehaviour
             yield return new WaitForSeconds(delayInicial);
         }
 
-        // Activar el panel de sacarse las gafas con opacidad 0 para empezar el fundido
         if (panelSacarseGafas != null)
         {
             panelSacarseGafas.alpha = 0f;
@@ -233,7 +268,6 @@ public class GameLoopManager : MonoBehaviour
         float startVolume = AudioListener.volume;
         float elapsed = 0f;
 
-        // 1. Hacer el fundido a negro, mostrar el aviso de las gafas y bajar el volumen general
         while (elapsed < duracionFadeNegro)
         {
             elapsed += Time.deltaTime;
@@ -265,8 +299,6 @@ public class GameLoopManager : MonoBehaviour
         }
 
         AudioListener.volume = 0f;
-
-        // 2. Queda fijo en la pantalla negra hasta que el operador presione la tecla R (controlada en Update)
         Debug.Log($"[CICLO] Fin de la sesión. Esperando a que el operador presione '{teclaReinicioOperador}' para reiniciar.");
     }
 

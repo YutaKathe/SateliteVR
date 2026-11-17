@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using UnityEngine.XR;
 using TMPro;
 
 public class TextAnim : MonoBehaviour
@@ -19,10 +20,18 @@ public class TextAnim : MonoBehaviour
         Excited
     }
 
+    private enum TipoBotonMando
+    {
+        Ninguno,
+        Cualquiera,
+        Trigger,
+        Grip
+    }
+
     [Header("UI Text")]
     [SerializeField] private TextMeshProUGUI _textMeshPro;
     [TextArea(2, 4)]
-    [Tooltip("Usa [PAUSE], [ALERT], emociones, [AUDIO:0] o [VIDEO:0] (pausa el texto hasta que termine el video).")]
+    [Tooltip("Etiquetas: [PAUSE], [ALERT], [WAIT_MOVE], [WAIT_BUTTON], [WAIT_BUTTON:2], [WAIT_TRIGGER], [WAIT_GRIP], [AUDIO:0], [VIDEO:0].")]
     [SerializeField] private string[] stringArray;
 
     [Header("Tiempos Manuales (Cuando NO hay voz sonando)")]
@@ -32,6 +41,18 @@ public class TextAnim : MonoBehaviour
 
     [Header("Límite de Caracteres por Panel")]
     [SerializeField] private int maxCharsPerPage = 42;
+
+    [Header("Comprobación de Mandos VR ([WAIT_MOVE] y [WAIT_BUTTON])")]
+    [Tooltip("Arrastra la cámara VR o el XR Origin. Si lo dejas vacío, usa Camera.main automáticamente.")]
+    [SerializeField] private Transform playerTransform;
+    [Tooltip("Distancia en metros que debe desplazarse el jugador para superar [WAIT_MOVE].")]
+    [SerializeField] private float distanciaMinimaMovimiento = 0.25f;
+    [Tooltip("Si está activo, mover el joystick del mando VR también da por superado [WAIT_MOVE].")]
+    [SerializeField] private bool detectarJoystickEnWaitMove = true;
+    [Tooltip("Tiempo máximo de seguridad (en segundos) por si el usuario no presiona el botón (0 = esperar siempre).")]
+    [SerializeField] private float tiempoMaximoEsperaTutorial = 0f;
+    [Tooltip("Tecla en PC para saltar la comprobación de mando al probar en el Editor.")]
+    [SerializeField] private KeyCode teclaDebugSaltarEspera = KeyCode.Tab;
 
     [Header("Audios y Sincronización Automática ([AUDIO:X])")]
     [Tooltip("Arrastra aquí tus audios. Llámalos con [AUDIO:0], [AUDIO:1], etc.")]
@@ -100,6 +121,7 @@ public class TextAnim : MonoBehaviour
 
     private Image uiImageComponent;
     private SpriteRenderer spriteRendererComponent;
+    private readonly List<InputDevice> vrControllers = new List<InputDevice>();
 
     void Awake()
     {
@@ -118,6 +140,11 @@ public class TextAnim : MonoBehaviour
 
         if (_textMeshPro != null)
             _textMeshPro.enableWordWrapping = true;
+
+        if (playerTransform == null && Camera.main != null)
+        {
+            playerTransform = Camera.main.transform;
+        }
 
         if (aiAnimator == null)
         {
@@ -193,7 +220,6 @@ public class TextAnim : MonoBehaviour
     {
         if (aiAnimator == null) return;
 
-        // Mientras corre el video intermedio, la IA permanece en Idle (sin hablar)
         bool isVoicePlaying = (voiceAudioSource != null && voiceAudioSource.isPlaying);
         bool isSpeaking = !isMidVideoPlaying && (isCurrentlyTyping || isVoicePlaying);
 
@@ -324,6 +350,9 @@ public class TextAnim : MonoBehaviour
     private IEnumerator AnimateSentencePages(string fullSentence)
     {
         bool pauseAfterThisSentence = false;
+        bool waitMoveAfterSentence = false;
+        TipoBotonMando tipoBotonEsperado = TipoBotonMando.Ninguno;
+        int cantidadPulsacionesRequeridas = 0;
         int videoToPlayBeforeText = -1;
         int videoToPlayAfterText = -1;
 
@@ -335,6 +364,21 @@ public class TextAnim : MonoBehaviour
                 fullSentence = fullSentence.Replace("[PAUSE]", "").TrimStart();
             }
 
+            if (fullSentence.Contains("[WAIT_MOVE]"))
+            {
+                waitMoveAfterSentence = true;
+                fullSentence = fullSentence.Replace("[WAIT_MOVE]", "").TrimStart();
+            }
+
+            // Detectar [WAIT_TRIGGER] o [WAIT_TRIGGER:X]
+            ExtraerEtiquetaBoton(ref fullSentence, "[WAIT_TRIGGER", TipoBotonMando.Trigger, ref tipoBotonEsperado, ref cantidadPulsacionesRequeridas);
+
+            // Detectar [WAIT_GRIP] o [WAIT_GRIP:X]
+            ExtraerEtiquetaBoton(ref fullSentence, "[WAIT_GRIP", TipoBotonMando.Grip, ref tipoBotonEsperado, ref cantidadPulsacionesRequeridas);
+
+            // Detectar [WAIT_BUTTON] o [WAIT_BUTTON:X] (cualquier botón del mando VR)
+            ExtraerEtiquetaBoton(ref fullSentence, "[WAIT_BUTTON", TipoBotonMando.Cualquiera, ref tipoBotonEsperado, ref cantidadPulsacionesRequeridas);
+
             if (fullSentence.Contains("[ALERT]"))
             {
                 if (onSystemAlertChannel != null)
@@ -345,7 +389,6 @@ public class TextAnim : MonoBehaviour
                 fullSentence = fullSentence.Replace("[ALERT]", "").TrimStart();
             }
 
-            // Revisar si hay una etiqueta [VIDEO:X] y si está puesta antes o después del texto de este elemento
             if (fullSentence.Contains("[VIDEO:"))
             {
                 int videoTagIndex = fullSentence.IndexOf("[VIDEO:");
@@ -368,13 +411,11 @@ public class TextAnim : MonoBehaviour
                 }
             }
 
-            // 1. Si el [VIDEO:X] está al inicio (o es el único contenido del elemento), pausa el diálogo y reproduce el video primero
             if (videoToPlayBeforeText != -1)
             {
                 yield return StartCoroutine(ReproducirYEsperarVideoRoutine(videoToPlayBeforeText));
             }
 
-            // 2. Si este elemento inicia un nuevo [AUDIO:X] y todavía sonaba el anterior, espera a que termine
             if (fullSentence.Contains("[AUDIO:"))
             {
                 while (voiceAudioSource != null && voiceAudioSource.isPlaying)
@@ -466,10 +507,21 @@ public class TextAnim : MonoBehaviour
             }
         }
 
-        // 3. Si el [VIDEO:X] estaba al final de la frase, espera la voz actual y reproduce el video antes de avanzar
         if (videoToPlayAfterText != -1)
         {
             yield return StartCoroutine(ReproducirYEsperarVideoRoutine(videoToPlayAfterText));
+        }
+
+        // 1. Comprobar si el jugador se mueve o usa el joystick ([WAIT_MOVE])
+        if (waitMoveAfterSentence)
+        {
+            yield return StartCoroutine(EsperarMovimientoJugadorRoutine());
+        }
+
+        // 2. Comprobar si el jugador presiona botones de los mandos VR ([WAIT_BUTTON], [WAIT_TRIGGER], [WAIT_GRIP])
+        if (tipoBotonEsperado != TipoBotonMando.Ninguno && cantidadPulsacionesRequeridas > 0)
+        {
+            yield return StartCoroutine(EsperarBotonMandoVRRoutine(tipoBotonEsperado, cantidadPulsacionesRequeridas));
         }
 
         currentTextIndex++;
@@ -489,8 +541,14 @@ public class TextAnim : MonoBehaviour
 
         if (currentTextIndex < stringArray.Length)
         {
-            // Si el elemento solo era un [VIDEO:0] sin texto, pasa de inmediato a hablar en el siguiente elemento
             if (pages.Count == 0 && (videoToPlayBeforeText != -1 || videoToPlayAfterText != -1))
+            {
+                DisplayNextSentence();
+                yield break;
+            }
+
+            // Si acaba de cumplir la prueba de moverse o apretar botones del mando, avanza de inmediato
+            if (waitMoveAfterSentence || tipoBotonEsperado != TipoBotonMando.Ninguno)
             {
                 DisplayNextSentence();
                 yield break;
@@ -515,14 +573,205 @@ public class TextAnim : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Pausa el diálogo, espera si quedaba una voz sonando, reproduce el video hasta el final y apaga el VideoPlayer.
-    /// </summary>
+    private void ExtraerEtiquetaBoton(ref string sentence, string prefijoTag, TipoBotonMando tipo, ref TipoBotonMando tipoSalida, ref int cantidadSalida)
+    {
+        while (sentence.Contains(prefijoTag))
+        {
+            int tagStart = sentence.IndexOf(prefijoTag);
+            int tagEnd = sentence.IndexOf("]", tagStart);
+
+            if (tagEnd != -1)
+            {
+                tipoSalida = tipo;
+                string inside = sentence.Substring(tagStart + prefijoTag.Length, tagEnd - (tagStart + prefijoTag.Length)).Trim();
+                if (inside.StartsWith(":"))
+                {
+                    string numStr = inside.Substring(1).Trim();
+                    if (int.TryParse(numStr, out int count) && count > 0)
+                        cantidadSalida = count;
+                    else
+                        cantidadSalida = 1;
+                }
+                else
+                {
+                    cantidadSalida = 1;
+                }
+
+                sentence = sentence.Remove(tagStart, (tagEnd - tagStart) + 1).TrimStart();
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
+
+    private IEnumerator EsperarMovimientoJugadorRoutine()
+    {
+        while (voiceAudioSource != null && voiceAudioSource.isPlaying)
+        {
+            yield return null;
+        }
+
+        usingAutoAudioTiming = false;
+
+        if (playerTransform == null && Camera.main != null)
+        {
+            playerTransform = Camera.main.transform;
+        }
+
+        Vector2 startPosXZ = playerTransform != null
+            ? new Vector2(playerTransform.position.x, playerTransform.position.z)
+            : Vector2.zero;
+
+        float timer = 0f;
+        Debug.Log("[TextAnim] Esperando a que el usuario pruebe moverse ([WAIT_MOVE])...");
+
+        while (true)
+        {
+            if (playerTransform != null)
+            {
+                Vector2 currentPosXZ = new Vector2(playerTransform.position.x, playerTransform.position.z);
+                if (Vector2.Distance(startPosXZ, currentPosXZ) >= distanciaMinimaMovimiento)
+                {
+                    Debug.Log("[TextAnim] Desplazamiento físico comprobado. Continuando texto.");
+                    break;
+                }
+            }
+
+            if (detectarJoystickEnWaitMove && JoystickMandoVRMovido())
+            {
+                Debug.Log("[TextAnim] Movimiento de joystick VR comprobado. Continuando texto.");
+                break;
+            }
+
+            if (Input.GetKeyDown(teclaDebugSaltarEspera))
+            {
+                break;
+            }
+
+            if (tiempoMaximoEsperaTutorial > 0f)
+            {
+                timer += Time.deltaTime;
+                if (timer >= tiempoMaximoEsperaTutorial)
+                {
+                    Debug.Log("[TextAnim] Tiempo máximo de [WAIT_MOVE] cumplido. Continuando texto.");
+                    break;
+                }
+            }
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator EsperarBotonMandoVRRoutine(TipoBotonMando tipo, int cantidadRequerida)
+    {
+        while (voiceAudioSource != null && voiceAudioSource.isPlaying)
+        {
+            yield return null;
+        }
+
+        usingAutoAudioTiming = false;
+
+        int pulsacionesContadas = 0;
+        // Si el usuario ya tenía el botón apretado desde antes, espera a que lo suelte para contar pulsaciones nuevas
+        bool estabaPresionado = EstaBotonMandoPresionado(tipo);
+        float timer = 0f;
+
+        Debug.Log($"[TextAnim] Esperando {cantidadRequerida} pulsación(es) en los mandos VR ({tipo})...");
+
+        while (pulsacionesContadas < cantidadRequerida)
+        {
+            bool presionadoAhora = EstaBotonMandoPresionado(tipo);
+
+            // Cuenta únicamente cuando pasa de suelto a presionado
+            if (presionadoAhora && !estabaPresionado)
+            {
+                pulsacionesContadas++;
+                Debug.Log($"[TextAnim] Botón de mando VR detectado ({pulsacionesContadas}/{cantidadRequerida}).");
+            }
+
+            estabaPresionado = presionadoAhora;
+
+            if (Input.GetKeyDown(teclaDebugSaltarEspera))
+            {
+                break;
+            }
+
+            if (tiempoMaximoEsperaTutorial > 0f)
+            {
+                timer += Time.deltaTime;
+                if (timer >= tiempoMaximoEsperaTutorial)
+                {
+                    Debug.Log("[TextAnim] Tiempo máximo de espera de botón cumplido. Continuando texto.");
+                    break;
+                }
+            }
+
+            yield return null;
+        }
+
+        Debug.Log("[TextAnim] Prueba de botones del mando completada. Continuando diálogo.");
+    }
+
+    private bool EstaBotonMandoPresionado(TipoBotonMando tipo)
+    {
+        vrControllers.Clear();
+        InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.Controller, vrControllers);
+
+        foreach (InputDevice device in vrControllers)
+        {
+            if (!device.isValid) continue;
+
+            bool trigger = (device.TryGetFeatureValue(CommonUsages.triggerButton, out bool tBtn) && tBtn) ||
+                           (device.TryGetFeatureValue(CommonUsages.trigger, out float tVal) && tVal > 0.6f);
+
+            bool grip = (device.TryGetFeatureValue(CommonUsages.gripButton, out bool gBtn) && gBtn) ||
+                        (device.TryGetFeatureValue(CommonUsages.grip, out float gVal) && gVal > 0.6f);
+
+            bool primary = device.TryGetFeatureValue(CommonUsages.primaryButton, out bool pBtn) && pBtn;
+            bool secondary = device.TryGetFeatureValue(CommonUsages.secondaryButton, out bool sBtn) && sBtn;
+            bool stickClick = device.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out bool stBtn) && stBtn;
+
+            switch (tipo)
+            {
+                case TipoBotonMando.Trigger:
+                    if (trigger) return true;
+                    break;
+                case TipoBotonMando.Grip:
+                    if (grip) return true;
+                    break;
+                case TipoBotonMando.Cualquiera:
+                    if (trigger || grip || primary || secondary || stickClick) return true;
+                    break;
+            }
+        }
+
+        return false;
+    }
+
+    private bool JoystickMandoVRMovido()
+    {
+        vrControllers.Clear();
+        InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.Controller, vrControllers);
+
+        foreach (InputDevice device in vrControllers)
+        {
+            if (!device.isValid) continue;
+
+            if (device.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 axis) && axis.magnitude > 0.45f)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private IEnumerator ReproducirYEsperarVideoRoutine(int index)
     {
         isCurrentlyTyping = false;
 
-        // Esperar a que termine de hablar cualquier audio del párrafo previo antes de lanzar el video
         while (voiceAudioSource != null && voiceAudioSource.isPlaying)
         {
             yield return null;
@@ -575,9 +824,6 @@ public class TextAnim : MonoBehaviour
         isMidVideoPlaying = true;
         midVideoPlayer.Play();
 
-        Debug.Log($"[TextAnim] Texto en pausa. Reproduciendo video '{selectedClip.name}' ({selectedClip.length:F1}s)...");
-
-        // Esperar un breve margen para que el VideoPlayer arranque y luego esperar hasta que termine el clip
         float safetyTimer = 0f;
         float maxWaitTime = (float)selectedClip.length + 2.0f;
 
@@ -599,8 +845,6 @@ public class TextAnim : MonoBehaviour
         {
             midVideoScreen.SetActive(false);
         }
-
-        Debug.Log("[TextAnim] Video finalizado. Reanudando diálogo.");
     }
 
     private void CalcularTiemposParaBloqueDeAudio(int startIndex, float clipDuration)
@@ -613,13 +857,18 @@ public class TextAnim : MonoBehaviour
         {
             string raw = stringArray[i] ?? "";
 
-            // Si un elemento siguiente tiene otro [AUDIO:X] o un [VIDEO:X], el párrafo hablado actual termina antes
             if (i > startIndex && (raw.Contains("[AUDIO:") || raw.Contains("[VIDEO:")))
             {
                 break;
             }
 
-            bool endsWithPause = raw.Contains("[PAUSE]");
+            bool stopsAfterElement = raw.Contains("[PAUSE]") ||
+                                     raw.Contains("[WAIT_MOVE]") ||
+                                     raw.Contains("[WAIT_BUTTON") ||
+                                     raw.Contains("[WAIT_TRIGGER") ||
+                                     raw.Contains("[WAIT_GRIP") ||
+                                     raw.Contains("[VIDEO:");
+
             string cleanText = LimpiarTodasLasEtiquetas(raw);
             List<string> pages = SplitTextIntoPages(cleanText, maxCharsPerPage);
 
@@ -635,8 +884,7 @@ public class TextAnim : MonoBehaviour
 
             elementsInBlock++;
 
-            // Si este mismo elemento tiene un [VIDEO:X] al final o un [PAUSE], el audio no sigue en el próximo elemento
-            if (endsWithPause || raw.Contains("[VIDEO:"))
+            if (stopsAfterElement)
             {
                 break;
             }
@@ -675,31 +923,30 @@ public class TextAnim : MonoBehaviour
     {
         if (string.IsNullOrEmpty(text)) return "";
 
-        text = text.Replace("[PAUSE]", "").Replace("[ALERT]", "");
+        text = text.Replace("[PAUSE]", "").Replace("[ALERT]", "").Replace("[WAIT_MOVE]", "");
         text = text.Replace("[NORMAL]", "").Replace("[HAPPY]", "").Replace("[ANGRY]", "").Replace("[SAD]", "");
         text = text.Replace("[WORRY]", "").Replace("[SURPRISED]", "").Replace("[ACTUALLY]", "").Replace("[EXCITED]", "");
 
-        while (text.Contains("[AUDIO:"))
-        {
-            int start = text.IndexOf("[AUDIO:");
-            int end = text.IndexOf("]", start);
-            if (end != -1)
-                text = text.Remove(start, (end - start) + 1);
-            else
-                break;
-        }
-
-        while (text.Contains("[VIDEO:"))
-        {
-            int start = text.IndexOf("[VIDEO:");
-            int end = text.IndexOf("]", start);
-            if (end != -1)
-                text = text.Remove(start, (end - start) + 1);
-            else
-                break;
-        }
+        RemoverBloqueEtiqueta(ref text, "[WAIT_BUTTON");
+        RemoverBloqueEtiqueta(ref text, "[WAIT_TRIGGER");
+        RemoverBloqueEtiqueta(ref text, "[WAIT_GRIP");
+        RemoverBloqueEtiqueta(ref text, "[AUDIO:");
+        RemoverBloqueEtiqueta(ref text, "[VIDEO:");
 
         return text.Trim();
+    }
+
+    private void RemoverBloqueEtiqueta(ref string text, string tagPrefix)
+    {
+        while (text.Contains(tagPrefix))
+        {
+            int start = text.IndexOf(tagPrefix);
+            int end = text.IndexOf("]", start);
+            if (end != -1)
+                text = text.Remove(start, (end - start) + 1);
+            else
+                break;
+        }
     }
 
     private AudioClip PlayVoiceClip(int index)
