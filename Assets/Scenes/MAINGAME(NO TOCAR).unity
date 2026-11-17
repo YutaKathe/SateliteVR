@@ -10128,8 +10128,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textAnim: {fileID: 1066171394}
   detectorZone: {fileID: 1051039172}
-  puntosParaActivarAlerta: 6
-  tiempoMaximoExploracion: 90
+  puntosParaActivarAlerta: 3
+  tiempoMaximoExploracion: 15
   esperaTrasUltimoPunto: 4
   panelSacarseGafas: {fileID: 182475558}
   shroudRenderer: {fileID: 0}
