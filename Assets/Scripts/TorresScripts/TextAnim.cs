@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,8 +32,12 @@ public class TextAnim : MonoBehaviour
     [Header("UI Text")]
     [SerializeField] private TextMeshProUGUI _textMeshPro;
     [TextArea(2, 4)]
-    [Tooltip("Etiquetas: [PAUSE], [ALERT], [WAIT_MOVE], [WAIT_BUTTON], [WAIT_BUTTON:2], [WAIT_TRIGGER], [WAIT_GRIP], [AUDIO:0], [VIDEO:0].")]
+    [Tooltip("Etiquetas: [SCREEN:0], [PAUSE], [ALERT], [WAIT_MOVE], [WAIT_BUTTON], [AUDIO:0], [VIDEO:0] y emociones.")]
     [SerializeField] private string[] stringArray;
+
+    [Header("Control de Pantallas de la IA ([SCREEN:X])")]
+    [Tooltip("Referencia a IAFollower. Si se deja vacío, se busca automáticamente.")]
+    [SerializeField] private IAFollower iaScreenController;
 
     [Header("Tiempos Manuales (Cuando NO hay voz sonando)")]
     [SerializeField] private float timeBtwnChars = 0.04f;
@@ -144,6 +149,13 @@ public class TextAnim : MonoBehaviour
         if (playerTransform == null && Camera.main != null)
         {
             playerTransform = Camera.main.transform;
+        }
+
+        if (iaScreenController == null)
+        {
+            iaScreenController = GetComponentInParent<IAFollower>();
+            if (iaScreenController == null)
+                iaScreenController = FindFirstObjectByType<IAFollower>();
         }
 
         if (aiAnimator == null)
@@ -358,6 +370,9 @@ public class TextAnim : MonoBehaviour
 
         if (!string.IsNullOrEmpty(fullSentence))
         {
+            ProcesarEtiquetaPantalla(ref fullSentence, "[SCREEN:");
+            ProcesarEtiquetaPantalla(ref fullSentence, "[PANTALLA:");
+
             if (fullSentence.Contains("[PAUSE]"))
             {
                 pauseAfterThisSentence = true;
@@ -370,13 +385,8 @@ public class TextAnim : MonoBehaviour
                 fullSentence = fullSentence.Replace("[WAIT_MOVE]", "").TrimStart();
             }
 
-            // Detectar [WAIT_TRIGGER] o [WAIT_TRIGGER:X]
             ExtraerEtiquetaBoton(ref fullSentence, "[WAIT_TRIGGER", TipoBotonMando.Trigger, ref tipoBotonEsperado, ref cantidadPulsacionesRequeridas);
-
-            // Detectar [WAIT_GRIP] o [WAIT_GRIP:X]
             ExtraerEtiquetaBoton(ref fullSentence, "[WAIT_GRIP", TipoBotonMando.Grip, ref tipoBotonEsperado, ref cantidadPulsacionesRequeridas);
-
-            // Detectar [WAIT_BUTTON] o [WAIT_BUTTON:X] (cualquier botón del mando VR)
             ExtraerEtiquetaBoton(ref fullSentence, "[WAIT_BUTTON", TipoBotonMando.Cualquiera, ref tipoBotonEsperado, ref cantidadPulsacionesRequeridas);
 
             if (fullSentence.Contains("[ALERT]"))
@@ -463,7 +473,7 @@ public class TextAnim : MonoBehaviour
 
         for (int p = 0; p < pages.Count; p++)
         {
-            currentNormalTalkState = (Random.value > 0.5f) ? "Normal_Talk1" : "Normal_Talk2";
+            currentNormalTalkState = (UnityEngine.Random.value > 0.5f) ? "Normal_Talk1" : "Normal_Talk2";
             currentPlayedState = "";
 
             string currentPageText = pages[p];
@@ -512,13 +522,11 @@ public class TextAnim : MonoBehaviour
             yield return StartCoroutine(ReproducirYEsperarVideoRoutine(videoToPlayAfterText));
         }
 
-        // 1. Comprobar si el jugador se mueve o usa el joystick ([WAIT_MOVE])
         if (waitMoveAfterSentence)
         {
             yield return StartCoroutine(EsperarMovimientoJugadorRoutine());
         }
 
-        // 2. Comprobar si el jugador presiona botones de los mandos VR ([WAIT_BUTTON], [WAIT_TRIGGER], [WAIT_GRIP])
         if (tipoBotonEsperado != TipoBotonMando.Ninguno && cantidadPulsacionesRequeridas > 0)
         {
             yield return StartCoroutine(EsperarBotonMandoVRRoutine(tipoBotonEsperado, cantidadPulsacionesRequeridas));
@@ -547,7 +555,6 @@ public class TextAnim : MonoBehaviour
                 yield break;
             }
 
-            // Si acaba de cumplir la prueba de moverse o apretar botones del mando, avanza de inmediato
             if (waitMoveAfterSentence || tipoBotonEsperado != TipoBotonMando.Ninguno)
             {
                 DisplayNextSentence();
@@ -570,6 +577,43 @@ public class TextAnim : MonoBehaviour
 
             yield return new WaitForSeconds(timeBtwnWords);
             onAllDialoguesFinished?.Invoke();
+        }
+    }
+
+    private void ProcesarEtiquetaPantalla(ref string sentence, string tagPrefix)
+    {
+        while (true)
+        {
+            int tagStart = sentence.IndexOf(tagPrefix, StringComparison.OrdinalIgnoreCase);
+            if (tagStart == -1) break;
+
+            int tagEnd = sentence.IndexOf("]", tagStart);
+            if (tagEnd == -1) break;
+
+            string valor = sentence.Substring(tagStart + tagPrefix.Length, tagEnd - (tagStart + tagPrefix.Length)).Trim();
+
+            if (iaScreenController == null)
+            {
+                iaScreenController = FindFirstObjectByType<IAFollower>();
+            }
+
+            if (iaScreenController != null)
+            {
+                if (int.TryParse(valor, out int screenIndex))
+                {
+                    iaScreenController.SaltarAPantalla(screenIndex);
+                }
+                else
+                {
+                    iaScreenController.SaltarAPantallaPorNombre(valor);
+                }
+            }
+            else
+            {
+                Debug.LogWarning("[TextAnim] Se encontró [SCREEN:...] pero no hay ningún IAFollower activo en la escena.");
+            }
+
+            sentence = sentence.Remove(tagStart, (tagEnd - tagStart) + 1).TrimStart();
         }
     }
 
@@ -625,7 +669,6 @@ public class TextAnim : MonoBehaviour
             : Vector2.zero;
 
         float timer = 0f;
-        Debug.Log("[TextAnim] Esperando a que el usuario pruebe moverse ([WAIT_MOVE])...");
 
         while (true)
         {
@@ -633,31 +676,20 @@ public class TextAnim : MonoBehaviour
             {
                 Vector2 currentPosXZ = new Vector2(playerTransform.position.x, playerTransform.position.z);
                 if (Vector2.Distance(startPosXZ, currentPosXZ) >= distanciaMinimaMovimiento)
-                {
-                    Debug.Log("[TextAnim] Desplazamiento físico comprobado. Continuando texto.");
                     break;
-                }
             }
 
             if (detectarJoystickEnWaitMove && JoystickMandoVRMovido())
-            {
-                Debug.Log("[TextAnim] Movimiento de joystick VR comprobado. Continuando texto.");
                 break;
-            }
 
             if (Input.GetKeyDown(teclaDebugSaltarEspera))
-            {
                 break;
-            }
 
             if (tiempoMaximoEsperaTutorial > 0f)
             {
                 timer += Time.deltaTime;
                 if (timer >= tiempoMaximoEsperaTutorial)
-                {
-                    Debug.Log("[TextAnim] Tiempo máximo de [WAIT_MOVE] cumplido. Continuando texto.");
                     break;
-                }
             }
 
             yield return null;
@@ -674,44 +706,32 @@ public class TextAnim : MonoBehaviour
         usingAutoAudioTiming = false;
 
         int pulsacionesContadas = 0;
-        // Si el usuario ya tenía el botón apretado desde antes, espera a que lo suelte para contar pulsaciones nuevas
         bool estabaPresionado = EstaBotonMandoPresionado(tipo);
         float timer = 0f;
-
-        Debug.Log($"[TextAnim] Esperando {cantidadRequerida} pulsación(es) en los mandos VR ({tipo})...");
 
         while (pulsacionesContadas < cantidadRequerida)
         {
             bool presionadoAhora = EstaBotonMandoPresionado(tipo);
 
-            // Cuenta únicamente cuando pasa de suelto a presionado
             if (presionadoAhora && !estabaPresionado)
             {
                 pulsacionesContadas++;
-                Debug.Log($"[TextAnim] Botón de mando VR detectado ({pulsacionesContadas}/{cantidadRequerida}).");
             }
 
             estabaPresionado = presionadoAhora;
 
             if (Input.GetKeyDown(teclaDebugSaltarEspera))
-            {
                 break;
-            }
 
             if (tiempoMaximoEsperaTutorial > 0f)
             {
                 timer += Time.deltaTime;
                 if (timer >= tiempoMaximoEsperaTutorial)
-                {
-                    Debug.Log("[TextAnim] Tiempo máximo de espera de botón cumplido. Continuando texto.");
                     break;
-                }
             }
 
             yield return null;
         }
-
-        Debug.Log("[TextAnim] Prueba de botones del mando completada. Continuando diálogo.");
     }
 
     private bool EstaBotonMandoPresionado(TipoBotonMando tipo)
@@ -927,6 +947,8 @@ public class TextAnim : MonoBehaviour
         text = text.Replace("[NORMAL]", "").Replace("[HAPPY]", "").Replace("[ANGRY]", "").Replace("[SAD]", "");
         text = text.Replace("[WORRY]", "").Replace("[SURPRISED]", "").Replace("[ACTUALLY]", "").Replace("[EXCITED]", "");
 
+        RemoverBloqueEtiqueta(ref text, "[SCREEN:");
+        RemoverBloqueEtiqueta(ref text, "[PANTALLA:");
         RemoverBloqueEtiqueta(ref text, "[WAIT_BUTTON");
         RemoverBloqueEtiqueta(ref text, "[WAIT_TRIGGER");
         RemoverBloqueEtiqueta(ref text, "[WAIT_GRIP");
@@ -938,9 +960,11 @@ public class TextAnim : MonoBehaviour
 
     private void RemoverBloqueEtiqueta(ref string text, string tagPrefix)
     {
-        while (text.Contains(tagPrefix))
+        while (true)
         {
-            int start = text.IndexOf(tagPrefix);
+            int start = text.IndexOf(tagPrefix, StringComparison.OrdinalIgnoreCase);
+            if (start == -1) break;
+
             int end = text.IndexOf("]", start);
             if (end != -1)
                 text = text.Remove(start, (end - start) + 1);
@@ -1035,7 +1059,7 @@ public class TextAnim : MonoBehaviour
         if (silenciarTecleoDuranteVoz && voiceAudioSource != null && voiceAudioSource.isPlaying)
             return;
 
-        audioSource.pitch = Random.Range(minPitch, maxPitch);
+        audioSource.pitch = UnityEngine.Random.Range(minPitch, maxPitch);
         audioSource.PlayOneShot(typeSound);
     }
 }
