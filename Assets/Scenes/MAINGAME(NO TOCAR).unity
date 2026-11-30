@@ -1253,9 +1253,33 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7870212544080906564, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -6911894989991009311, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4760882644635425218, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 309965284983871232, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: m_Name
       value: MesaDeOperacionesPintada
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3460351378500565821, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6607869316601348625, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1455,7 +1479,7 @@ GameObject:
   - component: {fileID: 97104964}
   - component: {fileID: 97104967}
   - component: {fileID: 97104966}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tierra
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2844,10 +2868,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: repisaPintada
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 994ec9aac011de3458fd61aa046258bb, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 994ec9aac011de3458fd61aa046258bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1251951463}
   m_SourcePrefab: {fileID: 100100000, guid: 994ec9aac011de3458fd61aa046258bb, type: 3}
 --- !u!1 &182475553
 GameObject:
@@ -3169,7 +3200,7 @@ GameObject:
   - component: {fileID: 223665215}
   - component: {fileID: 223665214}
   - component: {fileID: 223665213}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3278,7 +3309,7 @@ GameObject:
   - component: {fileID: 263854510}
   - component: {fileID: 263854509}
   - component: {fileID: 263854512}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3575,6 +3606,10 @@ PrefabInstance:
       value: Planeta_Tierra
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a7047fac40842124e8666408db67e56d, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a7047fac40842124e8666408db67e56d, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -3719,7 +3754,7 @@ GameObject:
   - component: {fileID: 346286836}
   - component: {fileID: 346286835}
   - component: {fileID: 346286837}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Subtitulos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3929,9 +3964,21 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -3764122108962486787, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
       propertyPath: m_Name
       value: NanoPlaneta chico
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238715221626264924, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4249,9 +4296,33 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7870212544080906564, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -6911894989991009311, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4760882644635425218, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 309965284983871232, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: m_Name
       value: MesaDeOperacionesPintada (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3460351378500565821, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6607869316601348625, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -4308,7 +4379,7 @@ GameObject:
   - component: {fileID: 395239316}
   - component: {fileID: 395239315}
   - component: {fileID: 395239314}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Glass_Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4468,9 +4539,21 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -5983532798112357502, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -5307505708519823359, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
       propertyPath: m_Name
       value: TV_Texturizado
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 89cfbf60adefad249a5f91581735e662, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4502,7 +4585,7 @@ GameObject:
   - component: {fileID: 410688083}
   - component: {fileID: 410688082}
   - component: {fileID: 410688081}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Glass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5008,7 +5091,7 @@ GameObject:
   m_Component:
   - component: {fileID: 547068109}
   - component: {fileID: 547068110}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6106,7 +6189,7 @@ GameObject:
   m_Component:
   - component: {fileID: 732849566}
   - component: {fileID: 732849567}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6616,6 +6699,10 @@ PrefabInstance:
       propertyPath: 'consoleButtons.Array.data[3]'
       value: 
       objectReference: {fileID: 1172584729}
+    - target: {fileID: 158375912608630725, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 228058766753071973, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6696,10 +6783,30 @@ PrefabInstance:
       propertyPath: buttonAudioSource
       value: 
       objectReference: {fileID: 131215105}
+    - target: {fileID: 905692406273925536, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1011105460797238221, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1255131977313200131, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1256877936018534320, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1418341454791202615, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: bbb56ac3cf3c61a46ab3887c0fdbda8f, type: 2}
+    - target: {fileID: 1558198344821082952, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1571067161495412937, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_Constraints
       value: 122
@@ -6808,9 +6915,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 2.839
       objectReference: {fileID: 0}
+    - target: {fileID: 3053931881204765492, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3170937815659778341, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584675123335055853, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621860596566234684, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650939898961709084, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3662787063864156273, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3775631272068444066, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3901871966702412182, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3905030728249822404, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3970464822886945839, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 4021719782948861085, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4106145495070205762, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4148942960955235800, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_UiScaleMode
@@ -6843,6 +6994,26 @@ PrefabInstance:
     - target: {fileID: 4386111146392644746, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 4.475
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496133777415573806, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4830421466868617554, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5548049156810952851, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5771065037376282851, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5978159784938499256, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6051599156768987386, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -6976,6 +7147,18 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6826010941316356131, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960133423516310401, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960938291599619011, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6960938291599619011, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -6992,6 +7175,10 @@ PrefabInstance:
       propertyPath: buttonAudioSource
       value: 
       objectReference: {fileID: 1137605857}
+    - target: {fileID: 7250028865362894455, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7348570351142087384, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -7048,6 +7235,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7717374773069878144, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7731931907512914187, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7759773856441943770, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: pressSound
       value: 
@@ -7060,6 +7255,14 @@ PrefabInstance:
       propertyPath: buttonAudioSource
       value: 
       objectReference: {fileID: 1829360643}
+    - target: {fileID: 8007044480395217638, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8405586387389257095, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8908720634800520491, guid: 1c9f424bdad196e49a6047f2c86fecce, type: 3}
       propertyPath: m_RenderMode
       value: 2
@@ -7145,7 +7348,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 797158096}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Audios
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7235,12 +7438,28 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7870212544080906564, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7870212544080906564, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6911894989991009311, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -6911894989991009311, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4760882644635425218, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 309965284983871232, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 309965284983871232, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: m_IsActive
@@ -7249,6 +7468,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: m_Name
       value: MesaDeOperacionesPintada (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3460351378500565821, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6607869316601348625, guid: 5bfd9ac17c71d86449bfa4698e1d5864, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -7631,7 +7858,7 @@ GameObject:
   - component: {fileID: 853097155}
   - component: {fileID: 853097160}
   - component: {fileID: 853097159}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: NewIA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7710,7 +7937,7 @@ RectTransform:
   m_GameObject: {fileID: 853097154}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0.7071068, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 2.4835267e-10}
-  m_LocalScale: {x: 0.00001799998, y: 0.00001799998, z: 0.000018000006}
+  m_LocalScale: {x: 0.000014579977, y: 0.000014579976, z: 0.00001458002}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 930011869}
@@ -8038,6 +8265,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 3c87c8a3ec8f937428e4e14253ac218d, type: 3}
       propertyPath: m_Name
       value: puertaPintada
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3c87c8a3ec8f937428e4e14253ac218d, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8457,7 +8688,7 @@ GameObject:
   - component: {fileID: 930011873}
   - component: {fileID: 930011872}
   - component: {fileID: 930011874}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Nano
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8916,7 +9147,7 @@ GameObject:
   - component: {fileID: 946607426}
   - component: {fileID: 946607429}
   - component: {fileID: 946607428}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9068,7 +9299,7 @@ GameObject:
   - component: {fileID: 975673470}
   - component: {fileID: 975673469}
   - component: {fileID: 975673468}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9174,7 +9405,7 @@ GameObject:
   m_Component:
   - component: {fileID: 980559268}
   - component: {fileID: 980559269}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10216,6 +10447,7 @@ MonoBehaviour:
     CEN '
   - "[HAPPY][AUDIO:46]  Ya puedes quitarte las gafas, gracias por pasarte por esta
     actividad,\xA1Adi\xF3s!"
+  iaScreenController: {fileID: 0}
   timeBtwnChars: 0.1
   timeBtwnPages: 1
   timeBtwnWords: 1
@@ -10669,9 +10901,21 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -3764122108962486787, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
       propertyPath: m_Name
       value: Monitor_Texturizado
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238715221626264924, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11303,7 +11547,7 @@ GameObject:
   - component: {fileID: 1151984387}
   - component: {fileID: 1151984386}
   - component: {fileID: 1151984385}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Quad
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11508,6 +11752,32 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cb12cc33c9535ee4a8780b7507f0486a, type: 3}
+--- !u!1 &1251951460 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 994ec9aac011de3458fd61aa046258bb, type: 3}
+  m_PrefabInstance: {fileID: 163522186}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1251951463
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1251951460}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.019200005, y: 0.0059999996, z: 0.0042914}
+  m_Center: {x: -1.2140342e-17, y: 0, z: -0.0008543008}
 --- !u!1 &1267675834
 GameObject:
   m_ObjectHideFlags: 0
@@ -12451,6 +12721,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 153982007679157697, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Name
       value: XR Origin (XR Rig)
@@ -12510,6 +12784,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 182475554}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1427637043}
     - targetCorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1427637044}
@@ -12519,6 +12796,43 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
   m_PrefabInstance: {fileID: 1427637039}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1427637041 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 1427637039}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1427637042 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1178791450436251564, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 1427637039}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427637041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1427637043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427637041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f703041ee4cfcc47905a827d60110db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xrOrigin: {fileID: 1427637042}
+  capaParedes:
+    serializedVersion: 2
+    m_Bits: 64
+  radioCabeza: 0.15
+  margen: 0.01
+  distanciaTeleport: 1
+  fundidoNegro: {fileID: 0}
+  velocidadFundido: 4
 --- !u!114 &1427637044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12719,9 +13033,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3764122108962486787, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
       propertyPath: m_Name
       value: NanoVideosyExplicacion
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238715221626264924, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13079,6 +13405,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Proyector1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 005a445a53e79414aa0628954883b219, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13165,7 +13495,7 @@ GameObject:
   - component: {fileID: 1530183383}
   - component: {fileID: 1530183382}
   - component: {fileID: 1530183381}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14599,7 +14929,7 @@ GameObject:
   - component: {fileID: 1937282950}
   - component: {fileID: 1937282949}
   - component: {fileID: 1937282948}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Glass_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14811,9 +15141,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3764122108962486787, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
       propertyPath: m_Name
       value: NanoMinijuego
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238715221626264924, guid: 497c8fc73463d2140be0e65c0d6ffbc8, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15173,6 +15515,10 @@ PrefabInstance:
       value: Puntos3
       objectReference: {fileID: 0}
     - target: {fileID: 2455639730881692936, guid: b40b6c07b36f76b418556c14fcf5ec9b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2455639730881692936, guid: b40b6c07b36f76b418556c14fcf5ec9b, type: 3}
       propertyPath: m_TagString
       value: Interes
       objectReference: {fileID: 0}
@@ -15291,6 +15637,10 @@ PrefabInstance:
       value: Puntos4
       objectReference: {fileID: 0}
     - target: {fileID: 8488394752326099485, guid: 9a66d0a96ddf52c4dbdbca57cea1a5d1, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488394752326099485, guid: 9a66d0a96ddf52c4dbdbca57cea1a5d1, type: 3}
       propertyPath: m_TagString
       value: Interes
       objectReference: {fileID: 0}
@@ -15314,6 +15664,10 @@ PrefabInstance:
     - target: {fileID: 3391612050797031470, guid: 656222e6e93f86d42b919f7d8fd0e1b4, type: 3}
       propertyPath: m_Name
       value: Puntos3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3391612050797031470, guid: 656222e6e93f86d42b919f7d8fd0e1b4, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3391612050797031470, guid: 656222e6e93f86d42b919f7d8fd0e1b4, type: 3}
       propertyPath: m_TagString
@@ -15429,6 +15783,10 @@ PrefabInstance:
       value: Puntos1
       objectReference: {fileID: 0}
     - target: {fileID: 5554620064470308316, guid: 48e6abcf1f8bb074e9409715a32da27c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554620064470308316, guid: 48e6abcf1f8bb074e9409715a32da27c, type: 3}
       propertyPath: m_TagString
       value: Interes
       objectReference: {fileID: 0}
@@ -15528,6 +15886,10 @@ PrefabInstance:
       value: Puntos4
       objectReference: {fileID: 0}
     - target: {fileID: 8484463537268437368, guid: 2f54d89833b8de94abd2bc9808fadffe, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8484463537268437368, guid: 2f54d89833b8de94abd2bc9808fadffe, type: 3}
       propertyPath: m_TagString
       value: Interes
       objectReference: {fileID: 0}
@@ -15556,6 +15918,10 @@ PrefabInstance:
     - target: {fileID: 2339995139414527376, guid: 61912d943d1e3dc4093bdbcd0f8ab5de, type: 3}
       propertyPath: m_Name
       value: Puntos1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339995139414527376, guid: 61912d943d1e3dc4093bdbcd0f8ab5de, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2339995139414527376, guid: 61912d943d1e3dc4093bdbcd0f8ab5de, type: 3}
       propertyPath: m_TagString
@@ -15666,6 +16032,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Puntos2
       objectReference: {fileID: 0}
+    - target: {fileID: 7471030161899147090, guid: e0f50f8fdb6027e4dac2328679aa9aab, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8772909531529687558, guid: e0f50f8fdb6027e4dac2328679aa9aab, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -15734,6 +16104,10 @@ PrefabInstance:
     - target: {fileID: 7942016122861159646, guid: 7b8c80daba1248a40a3227a0cc82402e, type: 3}
       propertyPath: m_Name
       value: Puntos2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7942016122861159646, guid: 7b8c80daba1248a40a3227a0cc82402e, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7942016122861159646, guid: 7b8c80daba1248a40a3227a0cc82402e, type: 3}
       propertyPath: m_TagString
