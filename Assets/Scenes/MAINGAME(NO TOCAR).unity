@@ -7937,7 +7937,7 @@ RectTransform:
   m_GameObject: {fileID: 853097154}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0.7071068, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 2.4835267e-10}
-  m_LocalScale: {x: 0.000014579977, y: 0.000014579976, z: 0.00001458002}
+  m_LocalScale: {x: 0.000013121976, y: 0.000013121974, z: 0.000013122026}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 930011869}
@@ -10295,36 +10295,37 @@ MonoBehaviour:
   - "[NORMAL] deja me presento, me llamo Nano y ser\xE9 tu gu\xEDa en esta actividad
     y entorno virtual"
   - '[ACTUALLY][AUDIO:2]  Bien, para empezar'
-  - "[SCREEN:1][NORMAL]como sabr\xE1s est\xE1s en el CEN y en esta actividad te mostraremos
+  - "[NORMAL]como sabr\xE1s est\xE1s en el CEN y en esta actividad te mostraremos
     sobre los sat\xE9lites, as\xED puedes conocer c\xF3mo es la vida de ellos, creados
     aqu\xED hasta su fin de servicio."
   - '[NORMAL][AUDIO:3]  Mira a tu alrededor,tienes el planeta delante de ti, tienes
     los paneles con sus botones, los usaremos para algo interesante.'
-  - "[SCREEN:2][EXCITED][AUDIO:4]  \xA1Para manejar nuestro sat\xE9lite! "
+  - "[EXCITED][AUDIO:4]  \xA1Para manejar nuestro sat\xE9lite! "
   - "[ACTUALLY] ver\xE1s, te ense\xF1ar\xE9 lo que hacen los sat\xE9lites creados
     aqu\xED en el CEN "
   - '[EXCITED][AUDIO:5]  Bien, probemos el entorno'
-  - "[SCREEN:3][NORMAL][WAIT_MOVE] \xE9ste ser\xE1 un peque\xF1o tutorial express,
-    ahora intenta moverte con el an\xE1logo derecho. Con cuidado que puede llegar
-    a ser mareante."
+  - "[NORMAL][WAIT_MOVE] \xE9ste ser\xE1 un peque\xF1o tutorial express, ahora intenta
+    moverte con el an\xE1logo derecho. Con cuidado que puede llegar a ser mareante."
   - "[NORMAL][AUDIO:6][WAIT_BUTTON]  \xA1Perfecto!, ahora prueba presionar los botones"
   - '[HAPPY] [AUDIO:48] Bien hecho'
-  - "[SCREEN:0][NORMAL] ahora agarre el globo terr\xE1queo aqu\xED presente, giral\xF3"
+  - "[NORMAL] ahora agarre el globo terr\xE1queo aqu\xED presente, giral\xF3"
   - "[HAPPY] [AUDIO:7] S\xF3lo esas cosas necesitaremos para esta actividad"
   - '[NORMAL] ahora empecemos la parte divertida'
   - "[EXCITED] \xA1EL LANZAMIENTO DEL SAT\xC9LITE!"
-  - "[ACTUALLY][AUDIO:8]  En realidad, no lanzamos nuestros sat\xE9lites aqu\xED
-    en el pa\xEDs, los enviamos a Estados Unidos para ser lanzados"
+  - "[SCREEN:1][ACTUALLY][AUDIO:8]  En realidad, no lanzamos nuestros sat\xE9lites
+    aqu\xED en el pa\xEDs, los enviamos a Estados Unidos para ser lanzados"
   - '[NORMAL][AUDIO:9]  Bueno, dejando los datos'
   - "[EXCITED] \xA1Que empiece el lanzamiento!"
   - "[VIDEO:0] [EXCITED] [AUDIO:10] \xBFViste eso?, fue genial, \xBFno?"
-  - "[NORMAL] [AUDIO:11] Mira en el globo terr\xE1queo, arriba, hay un sat\xE9lite"
+  - "[SCREEN:0][NORMAL] [AUDIO:11] Mira en el globo terr\xE1queo, arriba, hay un
+    sat\xE9lite"
   - '[HAPPY] Ese es el nuestro'
   - '[NORMAL] [AUDIO:12] Bien, ahora hay que moverlo'
   - "[HAPPY] s\xED, moverlo"
   - "[WORRY] en realidad un sat\xE9lite no se mueve, sino que ya tiene su ruta"
   - "[NORMAL] Te dar\xE1s cuenta de que un lanzamiento tiene un gran trabajo detr\xE1s."
-  - "[ACTUALLY] [AUDIO:13] Ver\xE1s, normalmente se planea su ruta, se hacen c\xE1lculos"
+  - "[SCREEN:1][ACTUALLY] [AUDIO:13] Ver\xE1s, normalmente se planea su ruta, se
+    hacen c\xE1lculos"
   - "[WORRY] ya que los sat\xE9lites no son como un avi\xF3n o auto que puedas controlar"
   - "[NORMAL] [AUDIO:14] Al ser lanzados \xE9stos se mueven gracias a la gravedad"
   - "[ACTUALLY] y \u201Ccaen\u201D de manera permanente logrando que orbiten alrededor
@@ -10358,7 +10359,7 @@ MonoBehaviour:
   - "[WORRY] [AUDIO:20] Pero nosotros haremos trampa para mover nuestro sat\xE9lite,
     podr\xE1s mover el planeta y tenemos una vista en tiempo real, en esta simulaci\xF3n"
   - '[HAPPY] bueno suficiente charla educativa'
-  - "[EXCITED][PAUSE] \xA1Vamos!, \xA1mueve el planeta!"
+  - "[SCREEN:0][EXCITED][PAUSE] \xA1Vamos!, \xA1mueve el planeta!"
   - "[NORMAL][AUDIO:21] Dentro de los tipos de sat\xE9lites que se hacen aqu\xED
     en el CEN algunos son de demostraci\xF3n tecnol\xF3gica"
   - "[ACTUALLY] son para probar piezas, computadoras, c\xE1maras o sistemas de transmisi\xF3n
@@ -10380,7 +10381,7 @@ MonoBehaviour:
     pero lo har\xE1s bien"
   - "[EXCITED] \xA1Suerte!"
   - "[ALERT][SURPRISE] [AUDIO:26]\xA1Ah! "
-  - '[WORRY] visitante no quiero asustarte'
+  - '[SCREEN:3][WORRY] visitante no quiero asustarte'
   - "[ANGRY] \xA1Pero tenemos un problema!, \xA1basura espacial! "
   - "[SURPRISE][AUDIO:27] \xBFEh?, \xBFcre\xEDste que eso era s\xF3lo de pel\xEDculas?"
   - '[WORRY] bueno, aunque no lo creas nuestro planeta cuenta con una gran cantidad
@@ -10414,8 +10415,8 @@ MonoBehaviour:
   - "[HAPPY] [AUDIO:35] Eso fue genial, \xBFno?"
   - '[WORRY] pero ya es hora de terminar esta actividad, como todo lo bueno tiene
     su fin'
-  - "[ACTUALLY] [AUDIO:36] Ver\xE1s los sat\xE9lites fabricados aqu\xED tienen una
-    duraci\xF3n de 3 a 5 a\xF1os, obviamente no duran minutos como aqu\xED"
+  - "[SCREEN:1][ACTUALLY] [AUDIO:36] Ver\xE1s los sat\xE9lites fabricados aqu\xED
+    tienen una duraci\xF3n de 3 a 5 a\xF1os, obviamente no duran minutos como aqu\xED"
   - "[WORRY] Hay varias acciones que se pueden tomar para dar fin al servicio de
     un sat\xE9lite."
   - '[ACTUALLY] [AUDIO:37] A los que no tienen propulsores se les hace un reingreso
