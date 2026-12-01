@@ -8,13 +8,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MAINGAME(NO TOCAR).unity
     guid: b885aa26fe0e9944795dc2023d4e2da2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/INICIO.unity
     guid: 82408178905514e4a8f0f979a878e916
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Nivel1.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/ConfigSonido.unity
     guid: 77b6a6b53bf213141942246c0a5aa604
   m_configObjects:
