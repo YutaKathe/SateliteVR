@@ -22,10 +22,10 @@ public class IntroVideoController : MonoBehaviour
     [Header("Locomoción del Jugador")]
     public Behaviour[] locomotionComponents;
 
-    [Header("Control de Operador (Barra Espaciadora)")]
-    [Tooltip("Si está activo, al cargar o reiniciar la escena espera a que el operador presione Espacio para iniciar el video.")]
+    [Header("Control de Operador")]
+    [Tooltip("Si está activo, al cargar o reiniciar la escena espera a que se active el inicio para reproducir el video.")]
     [SerializeField] private bool esperarEspacioParaIniciar = true;
-    [Tooltip("Si está activo, presionar Espacio por segunda vez mientras corre el video permite saltar la intro.")]
+    [Tooltip("Si está activo, volver a activar el comando mientras corre el video permite saltar la intro.")]
     [SerializeField] private bool permitirSaltarVideoConEspacio = true;
     [SerializeField] private KeyCode operatorKey = KeyCode.Space;
 
@@ -39,7 +39,6 @@ public class IntroVideoController : MonoBehaviour
 
     private void Awake()
     {
-        // Detener el video antes de que arranque por Play On Awake si debe esperar al operador
         if (videoPlayer != null && esperarEspacioParaIniciar)
         {
             videoPlayer.playOnAwake = false;
@@ -62,7 +61,7 @@ public class IntroVideoController : MonoBehaviour
             {
                 transitionAudioSource = gameObject.AddComponent<AudioSource>();
                 transitionAudioSource.playOnAwake = false;
-                transitionAudioSource.spatialBlend = 0f; // 2D envolvente en el visor
+                transitionAudioSource.spatialBlend = 0f;
             }
         }
 
@@ -82,26 +81,7 @@ public class IntroVideoController : MonoBehaviour
             }
             else
             {
-                Debug.Log($"[INTRO] Escena lista. Esperando a que el operador presione '{operatorKey}' para iniciar el video.");
-            }
-        }
-    }
-
-    private void Update()
-    {
-        if (transitionStarted) return;
-
-        if (Input.GetKeyDown(operatorKey))
-        {
-            // Primera pulsación de Espacio: arranca el video de introducción
-            if (!videoStarted)
-            {
-                IniciarVideoIntro();
-            }
-            // Segunda pulsación de Espacio (mientras corre el video): salta la intro
-            else if (permitirSaltarVideoConEspacio)
-            {
-                OnVideoFinished(videoPlayer);
+                Debug.Log("[INTRO] Escena lista. Esperando comando de inicio (Grip Derecho + A en Quest 3 o Space en PC).");
             }
         }
     }
@@ -114,6 +94,20 @@ public class IntroVideoController : MonoBehaviour
         }
     }
 
+    public void ActivarOSaltarIntro()
+    {
+        if (transitionStarted) return;
+
+        if (!videoStarted)
+        {
+            IniciarVideoIntro();
+        }
+        else if (permitirSaltarVideoConEspacio)
+        {
+            OnVideoFinished(videoPlayer);
+        }
+    }
+
     public void IniciarVideoIntro()
     {
         if (videoStarted) return;
@@ -123,7 +117,7 @@ public class IntroVideoController : MonoBehaviour
         {
             videoPlayer.gameObject.SetActive(true);
             videoPlayer.Play();
-            Debug.Log("[INTRO] Video de introducción iniciado por el operador.");
+            Debug.Log("[INTRO] Video de introducción iniciado.");
         }
         else
         {
@@ -144,7 +138,6 @@ public class IntroVideoController : MonoBehaviour
 
         TeleportPlayer();
 
-        // Garantiza que el HUD y el diálogo arranquen incluso si el operador saltó el video manualmente
         if (iaFollower != null) iaFollower.StartFollowing();
         if (textAnim != null) textAnim.StartTextAnimation();
 
@@ -153,7 +146,6 @@ public class IntroVideoController : MonoBehaviour
 
     private IEnumerator FadeOutAndCleanup()
     {
-        // Reproducir el sonido al iniciar el desvanecimiento de la esfera negra
         if (transitionAudioSource != null && fadeCurtainSound != null)
         {
             transitionAudioSource.PlayOneShot(fadeCurtainSound);

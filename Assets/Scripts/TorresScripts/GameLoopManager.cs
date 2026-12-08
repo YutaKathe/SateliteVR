@@ -42,13 +42,12 @@ public class GameLoopManager : MonoBehaviour
     [SerializeField] private float duracionFadeNegro = 2.0f;
 
     [Header("Reinicio por Operador y Modo Quiosco")]
-    [Tooltip("Tecla que debe presionar el operador al final de la sesión (o en cualquier momento) para reiniciar todo.")]
     [SerializeField] private KeyCode teclaReinicioOperador = KeyCode.R;
     [Tooltip("Escribe el nombre exacto de tu escena de Menú. Si lo dejas vacío, recargará la escena actual.")]
     [SerializeField] private string nombreEscenaMenu = "Menu";
     [Tooltip("Segundos de espera tras la última frase de despedida antes de iniciar el fundido a negro.")]
     [SerializeField] private float esperaParaCerrarAlFinal = 3f;
-    [Tooltip("Límite duro de toda la sesión (540s = 9 min). Si se alcanza, muestra el panel final y espera la tecla R.")]
+    [Tooltip("Límite duro de toda la sesión (540s = 9 min). Si se alcanza, muestra el panel final y espera el reinicio.")]
     [SerializeField] private float tiempoLimiteGlobalSesion = 540f;
 
     [Header("Estado Actual (Solo Lectura)")]
@@ -109,15 +108,8 @@ public class GameLoopManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(teclaReinicioOperador))
-        {
-            ReiniciarTodo();
-            return;
-        }
-
         if (cerrandoSesion) return;
 
-        // 1. Control de tiempo global de seguridad (9 minutos)
         timerGlobal += Time.deltaTime;
         if (tiempoLimiteGlobalSesion > 0f && timerGlobal >= tiempoLimiteGlobalSesion)
         {
@@ -125,7 +117,6 @@ public class GameLoopManager : MonoBehaviour
             return;
         }
 
-        // 2. Temporizador de respaldo durante la exploración del planeta
         if (faseActual == FaseJuego.ExplorandoPlaneta && !transicionAlertaEnCurso)
         {
             timerExploracion += Time.deltaTime;
@@ -135,7 +126,6 @@ public class GameLoopManager : MonoBehaviour
             }
         }
 
-        // 3. Temporizador de respaldo durante el minijuego del satélite
         if (faseActual == FaseJuego.EmergenciaSatelite && esperandoResolucionMinijuego && tiempoMaximoMinijuego > 0f)
         {
             timerMinijuego += Time.deltaTime;
@@ -207,7 +197,6 @@ public class GameLoopManager : MonoBehaviour
         NotificarMinijuegoCompletado();
     }
 
-    // Conecta este método al evento OnCollision de tu CanvasCollisionDetector
     public void NotificarMinijuegoCompletado()
     {
         if (faseActual == FaseJuego.DespedidaFinal || faseActual == FaseJuego.Terminado) return;
@@ -299,7 +288,7 @@ public class GameLoopManager : MonoBehaviour
         }
 
         AudioListener.volume = 0f;
-        Debug.Log($"[CICLO] Fin de la sesión. Esperando a que el operador presione '{teclaReinicioOperador}' para reiniciar.");
+        Debug.Log("[CICLO] Fin de la sesión. Esperando reinicio (Grip Izq + Grip Der + B en Quest 3 o R en PC).");
     }
 
     public void ReiniciarTodo()
