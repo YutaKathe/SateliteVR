@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Interes
   - Button
+  - Interactable
   layers:
   - Default
   - TransparentFX

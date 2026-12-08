@@ -37,6 +37,7 @@ public class PhysicalSpin : MonoBehaviour
     private Vector3 lastLaserPoint;
     private float distanceToGlobe;
     private float lastSoundTime = -1f;
+    private float velocidadObjetivoY;   // velocidad pedida por el láser, medida cada frame
 
     void Awake()
     {
@@ -94,6 +95,9 @@ public class PhysicalSpin : MonoBehaviour
             interactable.selectEntered.RemoveListener(AlAgarrarConLaser);
             interactable.selectExited.RemoveListener(AlSoltarLaser);
         }
+
+        activeInteractorTransform = null;
+        velocidadObjetivoY = 0f;
     }
 
     private void AlAgarrarConLaser(SelectEnterEventArgs args)
@@ -107,6 +111,8 @@ public class PhysicalSpin : MonoBehaviour
             ReproducirSonido(grabSound);
             lastSoundTime = Time.time;
         }
+
+        velocidadObjetivoY = 0f;
     }
 
     private void AlSoltarLaser(SelectExitEventArgs args)
@@ -125,7 +131,30 @@ public class PhysicalSpin : MonoBehaviour
             {
                 rb.angularVelocity = Vector3.zero;
             }
+
+            velocidadObjetivoY = 0f;
         }
+    }
+
+    // El control VR se actualiza por frame, por eso el movimiento del láser se mide aquí
+    void Update()
+    {
+        if (activeInteractorTransform == null || Time.deltaTime <= 0f) return;
+
+        Vector3 currentLaserPoint = CalcularPuntoLaser();
+        Vector3 delta = currentLaserPoint - lastLaserPoint;
+        lastLaserPoint = currentLaserPoint;
+
+        // Misma fórmula de siempre: movimiento horizontal del láser
+        float horizontalMove = Vector3.Dot(delta, activeInteractorTransform.right);
+        float dirMultiplier = invertirDireccion ? 1f : -1f;
+
+        float velocidadCruda = (horizontalMove / Time.deltaTime) * sensibilidadLaser * dirMultiplier;
+        velocidadCruda = Mathf.Clamp(velocidadCruda, -velocidadMaximaGiro, velocidadMaximaGiro);
+
+        // Suavizado ligero para evitar tirones por el ruido del control
+        float t = 1f - Mathf.Exp(-25f * Time.deltaTime);
+        velocidadObjetivoY = Mathf.Lerp(velocidadObjetivoY, velocidadCruda, t);
     }
 
     void FixedUpdate()
@@ -133,22 +162,10 @@ public class PhysicalSpin : MonoBehaviour
         // Mantiene el planeta anclado en su posición inicial
         transform.position = initialPosition;
 
-        if (activeInteractorTransform != null && Time.fixedDeltaTime > 0f)
+        if (activeInteractorTransform != null)
         {
-            Vector3 currentLaserPoint = CalcularPuntoLaser();
-            Vector3 delta = currentLaserPoint - lastLaserPoint;
-
-            // Mide cuánto desplazó el jugador el puntero láser de izquierda a derecha
-            float horizontalMove = Vector3.Dot(delta, activeInteractorTransform.right);
-            float dirMultiplier = invertirDireccion ? 1f : -1f;
-
-            float targetVelY = (horizontalMove / Time.fixedDeltaTime) * sensibilidadLaser * dirMultiplier;
-            targetVelY = Mathf.Clamp(targetVelY, -velocidadMaximaGiro, velocidadMaximaGiro);
-
-            float nuevaVelY = Mathf.Lerp(rb.angularVelocity.y, targetVelY, 15f * Time.fixedDeltaTime);
+            float nuevaVelY = Mathf.Lerp(rb.angularVelocity.y, velocidadObjetivoY, 15f * Time.fixedDeltaTime);
             rb.angularVelocity = new Vector3(0f, nuevaVelY, 0f);
-
-            lastLaserPoint = currentLaserPoint;
         }
         else if (!frenarEnSecoAlSoltar && rb.angularVelocity.sqrMagnitude > 0.001f)
         {
